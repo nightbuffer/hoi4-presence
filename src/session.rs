@@ -1,34 +1,46 @@
-//! Connects the tracker to the real game: finds it, polls its files at the
-//! rate the tracker asks for, and answers the tracker's questions from disk.
+//! One run of the game, from the moment it's found until it closes, on a
+//! thread of its own. Polls the game's files at the rate the tracker asks
+//! for, answers the tracker's questions from disk, and keeps Discord current.
+//! When the game closes the thread ends and everything it held is freed.
 
+use crate::discord::Presence;
 use crate::flags;
 use crate::gamedata::GameData;
-use crate::paths;
-use crate::process::{Files, Finder, Game, GamePaths};
+use crate::json::Json;
+use crate::os::{Files, Game, GamePaths};
 use crate::save::{self, SaveHeader};
-use crate::tracker::{Activity, Campaign, Env, Tracker};
+use crate::tracker::{Campaign, Env, Tracker};
+use crate::{Shared, paths, view};
 use std::cell::OnceCell;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
-#[derive(Debug, Clone, PartialEq)]
-pub enum State {
-    NotRunning,
-    /// `since_ms`: when the game process started, in Unix milliseconds.
-    Running {
-        since_ms: i64,
-        activity: Activity,
-    },
-}
-
 /// A game that just started has a few hundred handles open; one that has been
 /// running a while has thousands.
 const FRESH_HANDLES: usize = 600;
 
-pub struct Monitor {
-    finder: Finder,
-    session: Option<Session>,
+/// Follows the game until it closes. `changed` is called whenever the status
+/// line in `shared` changes.
+pub fn run(game: Game, shared: &Shared, changed: &dyn Fn()) {
+    crate::os::lower_thread_priority();
+    let Some(mut s) = Session::start(game) else { return };
+    let since_ms = s.game.started().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as i64).unwrap_or(0);
+    let mut presence = Presence::new();
+    loop {
+        let activity = s.tracker.activity();
+        presence.update(Some(view::card(activity, since_ms, &shared.config())));
+        if shared.set_status(view::status_line(Some(activity))) {
+            changed();
+        }
+        std::thread::sleep(s.tracker.poll_interval());
+        if !s.game.still_running() {
+            crate::log!("game closed");
+            break;
+        }
+        s.step();
+    }
+    presence.clear();
 }
 
 struct Session {
@@ -37,41 +49,6 @@ struct Session {
     tracker: Tracker,
     /// Loaded when a save first needs a name; overhauls ship a lot of text.
     data: OnceCell<GameData>,
-}
-
-impl Monitor {
-    pub fn new() -> Monitor {
-        Monitor { finder: Finder::new(), session: None }
-    }
-
-    pub fn state(&self) -> State {
-        match &self.session {
-            None => State::NotRunning,
-            Some(s) => State::Running { since_ms: unix_ms(s.game.started()), activity: s.tracker.activity().clone() },
-        }
-    }
-
-    /// Waits until there may be something new, then looks. `max_wait` bounds
-    /// the wait while the game isn't running.
-    pub fn next(&mut self, max_wait: Duration) {
-        match &mut self.session {
-            None => {
-                if let Some(game) = self.finder.wait(max_wait) {
-                    self.session = Session::start(game);
-                }
-            }
-            Some(s) => {
-                std::thread::sleep(s.tracker.poll_interval());
-                if !s.game.still_running() {
-                    crate::log!("game closed");
-                    self.session = None;
-                    trim_memory();
-                    return;
-                }
-                s.step();
-            }
-        }
-    }
 }
 
 impl Session {
@@ -181,11 +158,15 @@ impl RealEnv<'_> {
             Some(d) => d.ideology_name(&h.ideology),
             None => h.ideology.clone(),
         };
+        let date = h.date.map(|d| {
+            let month = data.and_then(|g| g.month_name(d.month)).unwrap_or_else(|| d.month_name().to_string());
+            format!("{month} {}", d.year)
+        });
         Campaign {
             tag: h.player.clone(),
             country: country.unwrap_or_else(|| h.player.clone()),
             ideology,
-            date: h.date,
+            date,
             flag_url: flags::flag_url(&h.player, cosmetic, &h.ideology),
         }
     }
@@ -195,12 +176,12 @@ impl RealEnv<'_> {
     /// written together with this save.
     fn continue_title(&self, file: &Path) -> Option<String> {
         let cf = self.user_dir.as_ref()?.join("continue_game.json");
-        let v: serde_json::Value = serde_json::from_slice(&fs::read(&cf).ok()?).ok()?;
-        let same_file = file.file_name()?.to_str()? == v["filename"].as_str()?;
+        let v = Json::parse(&fs::read_to_string(&cf).ok()?)?;
+        let same_file = file.file_name()?.to_str()? == v.get("filename")?.as_str()?;
         let (a, b) = (self.modified(&cf)?, self.modified(file)?);
         let gap = a.duration_since(b).or_else(|_| b.duration_since(a)).ok()?;
         (same_file && gap < Duration::from_secs(30))
-            .then(|| strip_date(v["title"].as_str().unwrap_or_default()))
+            .then(|| strip_date(v.get("title").and_then(Json::as_str).unwrap_or_default()))
             .filter(|t| !t.is_empty())
     }
 }
@@ -210,22 +191,6 @@ fn strip_date(title: &str) -> String {
     match title.rsplit_once(' ') {
         Some((name, d)) if d.chars().all(|c| c.is_ascii_digit() || c == '.') => name.to_string(),
         _ => title.to_string(),
-    }
-}
-
-fn unix_ms(t: SystemTime) -> i64 {
-    t.duration_since(UNIX_EPOCH).map(|d| d.as_millis() as i64).unwrap_or(0)
-}
-
-/// Hands memory the game session used back to the system. Everything the
-/// session allocated is already freed; this returns the pages themselves.
-pub fn trim_memory() {
-    #[cfg(windows)]
-    // SAFETY: affects only this process's own working set.
-    unsafe {
-        use windows_sys::Win32::System::ProcessStatus::K32EmptyWorkingSet;
-        use windows_sys::Win32::System::Threading::GetCurrentProcess;
-        K32EmptyWorkingSet(GetCurrentProcess());
     }
 }
 
