@@ -1,0 +1,48 @@
+[package]
+name = "hoi4-presence"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.92"
+description = "Discord Rich Presence for Hearts of Iron IV, without a mod"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/nightbuffer/hoi4-presence"
+publish = false
+
+[features]
+# `cargo run --features export -- export-flags <game folder> docs/flags/vanilla`
+# Only needed to regenerate the hosted flags; not part of the release build.
+export = ["dep:image", "dep:zip"]
+
+[dependencies]
+dirs = "7"
+discord-rich-presence = "1.1"
+serde_json = "1"
+image = { version = "0.25", default-features = false, features = ["png", "tga"], optional = true }
+zip = { version = "9", default-features = false, features = ["deflate"], optional = true }
+
+[target.'cfg(windows)'.dependencies]
+tray-icon = { version = "0.28", default-features = false }
+windows-sys = { version = "0.101", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+ksni = { version = "0.3", default-features = false, features = ["blocking", "async-io"] }
+libc = "0.2"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+# Kept as unwind: a panic in the watcher thread is caught, logged and the
+# thread carries on, instead of the tray icon silently doing nothing.
+panic = "unwind"
