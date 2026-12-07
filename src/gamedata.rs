@@ -182,7 +182,9 @@ fn strip_formatting(s: &str) -> String {
     out.trim().to_string()
 }
 
+/// For names the game has no text for: `social_conservative` -> `Social conservative`.
 fn capitalise(s: &str) -> String {
+    let s = s.replace('_', " ");
     let mut c = s.chars();
     match c.next() {
         Some(f) => f.to_uppercase().chain(c).collect(),
@@ -278,6 +280,7 @@ mod tests {
         assert_eq!(data.ideology_name("fascism", Some("nazism")), "Nazism");
         assert_eq!(data.ideology_name("fascism", Some("no_such_key")), "Fascism");
         assert_eq!(data.ideology_name("fascism", Some("empty")), "Fascism");
+        assert_eq!(data.ideology_name("social_conservative", None), "Social conservative");
         // Files gone: answers now come from the cache only.
         fs::remove_dir_all(&dir).unwrap();
         assert_eq!(data.country_name("GER", None, "fascism").as_deref(), Some("Reich"));
