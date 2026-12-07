@@ -4,13 +4,15 @@ Shows what you're doing in Hearts of Iron IV on your Discord profile: country, f
 
 ![Discord card while playing](.github/card.png)
 
+It's a single file under 1 MB with nothing to install alongside it. While the game is closed it sits at about 150 KB of RAM and 0% CPU until HOI4 starts.
+
 In menus it shows "In the main menu", "Starting a new campaign" or the loading percentage. Each line can be turned off.
 
 ## Install
 
 Get `hoi4-presence.exe` or the Linux tarball from [releases](../../releases) and run it. There's no installer.
 
-First run asks if it should start when you log in. After that it sits in the tray; click the icon for the options. It does nothing until the game starts (around 150 KB of RAM while it waits).
+First run asks if it should start when you log in. After that it sits in the tray; click the icon for the options.
 
 The exe isn't signed, so Windows may show "Windows protected your PC". Click More info, then Run anyway. Release builds are made by GitHub Actions, `gh attestation verify hoi4-presence.exe --repo nightbuffer/hoi4-presence` checks a download came from there.
 
@@ -31,7 +33,7 @@ It looks at which files the game has open, the same list Process Explorer or `ls
 - same in multiplayer
 - screens that don't open any files (settings, achievements) don't change anything
 
-Country names from mods work since they come from the mod's localisation. Flags only exist for vanilla countries for now. Discord needs an image URL, so they're hosted on this repo's GitHub Pages (`docs/flags`). If you want flags for your mod added, open an issue.
+Country names come from the game's localisation, so formables, cosmetic names and mod countries show up as they do in game. Flags only exist for vanilla countries for now. Discord needs an image URL, so they're hosted on this repo's GitHub Pages (`docs/flags`). If you want flags for your mod added, open an issue.
 
 ## Files
 
