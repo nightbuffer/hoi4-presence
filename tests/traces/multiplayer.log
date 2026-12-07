@@ -1,0 +1,816 @@
+13:25:45.497 start
+13:26:17.705 GAME STARTED pid=27220
+13:26:17.716 initial handles: 0
+13:26:18.708 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV
+13:26:18.713 OPEN  C:\Program Files (x86)\Steam\logs\gameoverlay_renderer.txt
+13:26:18.783 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\system.log
+13:26:18.788 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\time.log
+13:26:18.792 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\memory.log
+13:26:18.796 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\error.log
+13:26:18.800 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\setup.log
+13:26:18.805 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\message.log
+13:26:18.811 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\code_revisions.log
+13:26:18.815 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\received_commands.log
+13:26:18.820 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\executed_commands.log
+13:26:18.824 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\posted_commands.log
+13:26:18.828 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\sent_commands.log
+13:26:18.833 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\text.log
+13:26:18.836 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\random.log
+13:26:18.840 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\graphics.log
+13:26:18.848 GROW  code_revisions.log 340 -> 0
+13:26:18.852 GROW  error.log 169048 -> 0
+13:26:18.856 GROW  game.log 1177 -> 0
+13:26:18.861 GROW  graphics.log 71 -> 0
+13:26:18.864 GROW  setup.log 163932 -> 0
+13:26:18.868 GROW  system.log 20712 -> 0
+13:26:18.935 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\pdxsdk.log
+13:26:19.976 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc046_graveyard_of_empires\sound\ara
+13:26:20.039 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc052_thunder_at_our_gates\dlc052.dlc
+13:26:20.043 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc046_graveyard_of_empires\sound\ara
+13:26:20.118 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\system.log
+13:26:20.122 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\time.log
+13:26:20.126 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\memory.log
+13:26:20.130 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\error.log
+13:26:20.135 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\setup.log
+13:26:20.140 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\message.log
+13:26:20.144 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\code_revisions.log
+13:26:20.148 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\received_commands.log
+13:26:20.153 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\executed_commands.log
+13:26:20.157 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\posted_commands.log
+13:26:20.160 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\sent_commands.log
+13:26:20.164 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\text.log
+13:26:20.169 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\random.log
+13:26:20.173 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\graphics.log
+13:26:20.177 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc052_thunder_at_our_gates\dlc052.dlc
+13:26:20.195 GROW  code_revisions.log 0 -> 340
+13:26:20.200 GROW  error.log 0 -> 1884
+13:26:20.204 GROW  system.log 0 -> 1336
+13:26:20.272 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\setup.log
+13:26:20.276 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\ai_trace.log
+13:26:20.280 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\error.log
+13:26:20.284 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\code_revisions.log
+13:26:20.289 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\time.log
+13:26:20.293 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\memory.log
+13:26:20.297 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\ai.log
+13:26:20.302 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\system.log
+13:26:20.305 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc003_rocket_launcher_unit_pack\dlc003.zip
+13:26:20.309 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc005_heavy_cruisers_unit_pack\dlc005.zip
+13:26:20.314 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\message.log
+13:26:20.319 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\system_debug.log
+13:26:20.323 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\scenario_testing.log
+13:26:20.327 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\game.log
+13:26:20.331 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\received_commands.log
+13:26:20.335 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\executed_commands.log
+13:26:20.339 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\posted_commands.log
+13:26:20.343 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\sent_commands.log
+13:26:20.347 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\text.log
+13:26:20.352 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\random.log
+13:26:20.356 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\graphics.log
+13:26:20.564 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\localisation\english\military_industrial_organization_l_english.yml
+13:26:20.641 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\localisation\english\military_industrial_organization_l_english.yml
+13:26:20.997 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2668048070\localisation\replace\vanilla_modifiericons_l_english.yml
+13:26:22.286 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc036_by_blood_alone\music
+13:26:22.292 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc031_battle_for_the_bosporus\sound
+13:26:22.296 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc037_by_blood_alone_preorder_bonus\music
+13:26:22.300 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc034_no_step_back\music
+13:26:22.304 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc038_arms_against_tyranny\music
+13:26:22.308 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc040_trial_of_allegiance\music
+13:26:22.312 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc043_gotterdammerung\sound
+13:26:22.317 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music\radio_vienna\manon_lescaut_intermezzo.ogg
+13:26:22.321 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc043_gotterdammerung\music
+13:26:22.326 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc032_eastern_front_planes_pack\sound
+13:26:22.331 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc039_arms_against_tyranny_preorder_bonus\music
+13:26:22.336 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc033_songs_of_the_eastern_front\music
+13:26:22.340 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3724323029\music
+13:26:22.344 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music
+13:26:22.350 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc034_no_step_back\sound
+13:26:22.354 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc051_peace_for_our_time\music
+13:26:22.357 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc052_thunder_at_our_gates\music
+13:26:22.362 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc047_prototype_vehicles\sound
+13:26:22.366 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc046_graveyard_of_empires\sound
+13:26:22.370 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc036_by_blood_alone\sound
+13:26:22.373 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3587614321\sound
+13:26:22.377 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc044_expansion_pass_1_ride_of_the_valkyries\music
+13:26:22.381 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc041_trial_of_allegiance_preorder_bonus\music
+13:26:22.386 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc040_trial_of_allegiance\sound
+13:26:22.389 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc049_no_compromise_no_surrender\sound
+13:26:22.393 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc052_thunder_at_our_gates\sound
+13:26:22.397 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3154234661\sound
+13:26:22.401 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc049_no_compromise_no_surrender\music
+13:26:22.405 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc035_no_step_back_preorder_bonus\music
+13:26:22.408 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc046_graveyard_of_empires\music
+13:26:22.476 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc023_man_the_guns\music
+13:26:22.481 OPEN  C:\Users\player\AppData\Local\AMD\DxCache\59e9e24b0c72c7f.359ff832892ec937.7b1f799a.dad1858.0.parc
+13:26:22.485 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\music
+13:26:22.490 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\sound
+13:26:22.494 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\integrated_dlc\dlc018_together_for_victory\music
+13:26:22.498 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\integrated_dlc\dlc018_together_for_victory\sound
+13:26:22.502 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\integrated_dlc\dlc020_death_or_dishonor\music
+13:26:22.506 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\integrated_dlc\dlc020_death_or_dishonor\sound
+13:26:22.510 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\integrated_dlc\dlc022_waking_the_tiger\music
+13:26:22.514 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\integrated_dlc\dlc022_waking_the_tiger\sound
+13:26:22.518 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\integrated_dlc\dlc023_man_the_guns\music
+13:26:22.521 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\integrated_dlc\dlc023_man_the_guns\sound
+13:26:22.525 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc011_german_march_order_music_pack\music
+13:26:22.528 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc012_allied_radio_music_pack\music
+13:26:22.533 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc013_sabaton\music
+13:26:22.537 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc019_sabaton_vol2\music
+13:26:22.540 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc021_anniversary_pack\sound
+13:26:22.544 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc023_man_the_guns\sound
+13:26:22.548 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc025_axis_armor_pack\sound
+13:26:22.552 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc026_radio_pack\music
+13:26:22.556 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc027_la_resistance_preorder_bonus\music
+13:26:22.560 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc028_la_resistance\music
+13:26:22.564 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc030_allied_speeches_pack\music
+13:26:22.568 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc031_battle_for_the_bosporus\music
+13:26:22.571 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc028_la_resistance\sound
+13:26:22.575 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc029_allied_armor_pack\sound
+13:26:22.648 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music\radio_ireland\ire_the_boys_of_wexford.ogg
+13:26:22.855 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\shadercache\dx11_win32\ps_5_0\000800001CA00000918B9514.scache
+13:26:22.863 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music\radio_ireland\ire_the_boys_of_wexford.ogg
+13:26:22.933 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\shadercache\dx11_win32\vs_5_0\0008000004A0000077B86754.scache
+13:26:22.939 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\shadercache\dx11_win32\ps_5_0\000800001CA00000918B9514.scache
+13:26:23.010 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3724323029\music\maintheme.ogg
+13:26:23.169 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3724323029\music\2_009_song.ogg
+13:26:23.248 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music\going_forth_carrying_weapon.ogg
+13:26:23.256 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3724323029\music\2_009_song.ogg
+13:26:23.330 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music\going_forth_carrying_weapon.ogg
+13:26:23.640 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music\america_radio\you_rascal_you.ogg
+13:26:23.717 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music\radio_ireland\ire_god_save_ireland.ogg
+13:26:23.723 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music\america_radio\you_rascal_you.ogg
+13:26:23.796 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc034_no_step_back\music\March of the Defenders.ogg
+13:26:23.802 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music\radio_ireland\ire_god_save_ireland.ogg
+13:26:23.874 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music\ententeradio\maple_leaf_forever.ogg
+13:26:23.881 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc034_no_step_back\music\March of the Defenders.ogg
+13:26:23.952 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music\radio_vladivostok\russia_farewell_of_slavyanka.ogg
+13:26:23.958 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music\ententeradio\maple_leaf_forever.ogg
+13:26:24.028 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\music\hoi3\offensive.ogg
+13:26:24.035 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music\radio_vladivostok\russia_farewell_of_slavyanka.ogg
+13:26:24.107 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\music\hoi3\offensive.ogg
+13:26:24.184 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc026_radio_pack\music\comintern\comintern_siberiainmyheart.ogg
+13:26:24.342 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc038_arms_against_tyranny\gfx\models\units\tanks\SWE_modern_sp_artillery_brigade_moving.anim
+13:26:24.349 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc026_radio_pack\music\comintern\comintern_siberiainmyheart.ogg
+13:26:24.420 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music\internationaleradio\jerusalem.ogg
+13:26:24.424 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\shadercache\dx11_win32\vs_5_0\000800002CA00000A617CFB1.scache
+13:26:24.430 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc038_arms_against_tyranny\gfx\models\units\tanks\SWE_modern_sp_artillery_brigade_moving.anim
+13:26:24.500 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\shadercache\dx11_win32\ps_5_0\00080000B4120000006A72B6.scache
+13:26:24.506 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\shadercache\dx11_win32\vs_5_0\000800002CA00000A617CFB1.scache
+13:26:24.578 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3724323029\music\4_030_song.ogg
+13:26:24.657 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc052_thunder_at_our_gates\music\indonesia\free_at_last.ogg
+13:26:24.668 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3724323029\music\4_030_song.ogg
+13:26:24.753 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc052_thunder_at_our_gates\gfx\models\units\tanks\AST_medium_armor_0_attack.anim
+13:26:24.762 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\shadercache\dx11_win32\ps_5_0\000800002EE10000014759C1.scache
+13:26:24.772 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc052_thunder_at_our_gates\music\indonesia\free_at_last.ogg
+13:26:24.853 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc052_thunder_at_our_gates\gfx\models\units\tanks\AST_medium_armor_0_attack.anim
+13:26:24.863 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\shadercache\dx11_win32\ps_5_0\000800002EE10000014759C1.scache
+13:26:24.954 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music\reichspaktradio\ich_wollt_ich_war_ein_huhn.ogg
+13:26:25.033 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music\reichspaktradio\ich_wollt_ich_war_ein_huhn.ogg
+13:26:25.127 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3446246309\gfx\bm_sp_texticons\bm_blood_sample_icon.dds
+13:26:25.220 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3446246309\gfx\bm_sp_texticons\bm_blood_sample_icon.dds
+13:26:25.297 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc008_french_tanks_unit_pack\gfx\models\units\tanks\FRA_super_heavy_armor_idle.anim
+13:26:25.377 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc008_french_tanks_unit_pack\gfx\models\units\tanks\FRA_super_heavy_armor_idle.anim
+13:26:25.688 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_AFG_from_the_ashes.dds
+13:26:25.699 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\equipmentdesigner\tanks\usa\usa_medium_tank_armor.dds
+13:26:25.787 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_AFG_from_the_ashes.dds
+13:26:25.795 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\equipmentdesigner\tanks\usa\usa_medium_tank_armor.dds
+13:26:25.958 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3724323029\gfx\interface\goals\hk_air_focus.dds
+13:26:26.054 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3724323029\gfx\interface\goals\hk_air_focus.dds
+13:26:26.221 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3797575405\gfx\texticons\modifiers\interception_mission_efficiency_modifier_texticon.dds
+13:26:26.325 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3797575405\gfx\texticons\modifiers\interception_mission_efficiency_modifier_texticon.dds
+13:26:26.487 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_HUN_expand_the_diosgyor_machinery_factory.dds
+13:26:26.498 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\equipmentdesigner\planes\sov\sov_cas_1.dds
+13:26:26.582 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\texticons\ship_heavy_cruiser_icon_small.dds
+13:26:26.593 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\research_progressbar.dds
+13:26:26.604 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_HUN_expand_the_diosgyor_machinery_factory.dds
+13:26:26.615 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\equipmentdesigner\planes\sov\sov_cas_1.dds
+13:26:26.710 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\texticons\ship_heavy_cruiser_icon_small.dds
+13:26:26.722 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\research_progressbar.dds
+13:26:26.896 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\shadercache\dx11_win32\ps_5_0\00080000DBA00000309935E6.scache
+13:26:26.990 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\shadercache\dx11_win32\ps_5_0\00080000DBA00000309935E6.scache
+13:26:27.331 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3797575405\gfx\texticons\construction\nuclear_facility_construction_texticon.dds
+13:26:27.425 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3797575405\gfx\texticons\construction\nuclear_facility_construction_texticon.dds
+13:26:28.070 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\shadercache\dx11_win32\vs_5_0\0008000090A00000C149CD7D.scache
+13:26:28.150 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\shadercache\dx11_win32\vs_5_0\0008000090A00000C149CD7D.scache
+13:26:28.413 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc046_graveyard_of_empires\gfx\models\units\vehicles\IRQ_armored_car_0_move.anim
+13:26:28.490 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3724323029\gfx\interface\goals\SOV_the_military_conspiracy.dds
+13:26:28.501 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc046_graveyard_of_empires\gfx\models\units\vehicles\IRQ_armored_car_0_move.anim
+13:26:28.599 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3724323029\gfx\interface\goals\SOV_the_military_conspiracy.dds
+13:26:28.769 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\equipmentdesigner\tanks\fra\fra_medium_tank_turret.dds
+13:26:28.779 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2668048070\gfx\texticons\research_speed_tacbomber_texticon.dds
+13:26:28.864 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\filter_btn.dds
+13:26:28.875 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\equipmentdesigner\tanks\fra\fra_medium_tank_turret.dds
+13:26:28.886 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2668048070\gfx\texticons\research_speed_tacbomber_texticon.dds
+13:26:28.974 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\filter_btn.dds
+13:26:29.066 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3724323029\gfx\interface\goals\SOV_divert_attention_towards_military.dds
+13:26:29.162 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3724323029\gfx\interface\goals\SOV_divert_attention_towards_military.dds
+13:26:29.340 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_GRE_bedrock_of_balkan_stability.dds
+13:26:29.428 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\equipmentdesigner\tanks\fra\fra_heavy_tank_armor.dds
+13:26:29.437 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_DEN_protect_bornholm.dds
+13:26:29.448 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_GRE_bedrock_of_balkan_stability.dds
+13:26:29.536 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\equipmentdesigner\tanks\fra\fra_heavy_tank_armor.dds
+13:26:29.545 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_DEN_protect_bornholm.dds
+13:26:29.628 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\factory_item_bg.dds
+13:26:29.707 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3724323029\gfx\interface\goals\GER_operation_sea_lion.dds
+13:26:29.713 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\factory_item_bg.dds
+13:26:29.785 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3724323029\gfx\interface\goals\GER_operation_sea_lion.dds
+13:26:30.101 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3685060630\map\provinces.bmp
+13:26:30.181 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\map\rivers.bmp
+13:26:30.192 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3685060630\map\provinces.bmp
+13:26:30.258 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\map\weatherpositions.txt
+13:26:30.264 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\map\rivers.bmp
+13:26:30.337 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\map\weatherpositions.txt
+13:26:30.538 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\shadercache\dx11_win32\ps_5_0\0008000008A31000CA15A5FB.scache
+13:26:30.604 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\shadercache\dx11_win32\ps_5_0\0008000008A31000CA15A5FB.scache
+13:26:31.116 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\shadercache\dx11_win32\ps_5_0\00080000E0A310003CB9C326.scache
+13:26:31.194 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\shadercache\dx11_win32\ps_5_0\00080000E0A310003CB9C326.scache
+13:26:31.477 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc023_man_the_guns\gfx\models\units\tanks\generic_amphibious_mechanized_lvt1.mesh
+13:26:31.558 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc023_man_the_guns\gfx\models\units\tanks\generic_amphibious_mechanized_lvt1.mesh
+13:26:32.576 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\keybinds
+13:26:32.580 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\strategic_locations
+13:26:32.584 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\script_constants
+13:26:32.712 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\mtth
+13:26:32.717 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\country_tag_aliases
+13:26:32.721 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2913150560\common\scripted_effects
+13:26:32.725 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\special_projects\specialization
+13:26:32.728 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3758302215\common\ideologies
+13:26:32.733 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\frontend\backgrounds
+13:26:32.736 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3446246309\common\special_projects\projects
+13:26:32.741 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\ideologies
+13:26:32.744 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\scripted_effects
+13:26:32.749 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3654481928\common\scripted_effects
+13:26:32.753 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2665267027\common\scripted_effects
+13:26:32.757 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\special_projects\projects
+13:26:32.760 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3587614321\common\scripted_effects
+13:26:32.764 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3446246309\common\scripted_effects
+13:26:32.768 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3557475095\common\scripted_effects
+13:26:32.772 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3848543775\common\scripted_effects
+13:26:32.777 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3717825492\common\scripted_effects
+13:26:32.780 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\scientist_traits
+13:26:32.784 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3685060630\common\scripted_effects
+13:26:32.853 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\equipment_groups
+13:26:32.857 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\scorers\country
+13:26:32.861 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\military_industrial_organization\ai_bonus_weights
+13:26:33.073 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3446246309\common\military_industrial_organization\organizations
+13:26:33.077 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\military_industrial_organization\organizations
+13:26:33.804 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\doctrines\grand_doctrines
+13:26:33.809 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\doctrines\folders
+13:26:33.812 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\doctrines\tracks
+13:26:33.882 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\doctrines\subdoctrines\land
+13:26:33.886 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\doctrines\subdoctrines
+13:26:33.890 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\doctrines\subdoctrines\sea
+13:26:33.894 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3446246309\common\special_projects\prototype_rewards
+13:26:33.899 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\doctrines\subdoctrines\special_forces
+13:26:33.903 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\special_projects\prototype_rewards
+13:26:33.907 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\doctrines\subdoctrines\air
+13:26:33.977 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\military_industrial_organization\policies
+13:26:33.982 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\ai_navy\goals
+13:26:33.986 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\ai_navy\taskforce
+13:26:33.990 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\collections
+13:26:33.994 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\ai_navy\fleet
+13:26:34.320 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\raids
+13:26:34.330 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\raids\categories
+13:26:34.776 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\operation_tokens
+13:26:34.780 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\operation_phases
+13:26:34.854 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\operations
+13:26:35.073 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\ai_faction_theaters
+13:26:35.077 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\factions\rules\groups
+13:26:35.081 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\factions\goals
+13:26:35.085 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\factions\member_upgrades
+13:26:35.089 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\factions\templates
+13:26:35.092 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\factions\rules
+13:26:35.096 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\factions\icons
+13:26:35.291 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\focus_inlay_windows
+13:26:36.974 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3717825492\common\scripted_localisation
+13:26:36.978 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2665267027\common\scripted_localisation
+13:26:36.983 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3848543775\common\scripted_localisation
+13:26:36.987 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3587614321\common\scripted_localisation
+13:26:36.991 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3557475095\common\scripted_localisation
+13:26:36.995 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3654481928\common\scripted_localisation
+13:26:37.000 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2913150560\common\scripted_localisation
+13:26:37.003 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\scripted_localisation
+13:26:37.515 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3717825492\common\scripted_effects\endonyms_albanian.txt
+13:26:37.590 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3717825492\common\scripted_effects\endonyms_albanian.txt
+13:26:38.437 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2913150560\events
+13:26:38.441 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3654481928\events
+13:26:38.445 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3685060630\events
+13:26:38.449 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3848543775\events
+13:26:38.453 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\events
+13:26:38.457 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3587614321\events
+13:26:41.654 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3724323029\gfx\flags\small\MOL_democratic.tga
+13:26:41.735 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3724323029\gfx\flags\small\MOL_democratic.tga
+13:26:41.890 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\privacy_reveal_eye.dds
+13:26:42.049 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\privacy_reveal_eye.dds
+13:26:42.201 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\career_profile\profile_pictures\goals\focus_BRA_jaguar_diplomacy.dds
+13:26:42.362 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\career_profile\profile_pictures\goals\focus_BRA_jaguar_diplomacy.dds
+13:26:43.582 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\ideas\afghanistan.txt
+13:26:43.678 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\ideas\afghanistan.txt
+13:26:44.023 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\scripted_localisation\FR_SCRIPTING_FULL_AUTOMATED.txt
+13:26:44.103 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\scripted_localisation\FR_SCRIPTING_FULL_AUTOMATED.txt
+13:26:45.147 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3685060630\map\unitstacks.txt
+13:26:45.229 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3685060630\map\unitstacks.txt
+13:26:45.304 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\map\cities.bmp
+13:26:45.384 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3685060630\map\provinces.bmp
+13:26:45.395 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\map\cities.bmp
+13:26:45.480 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3685060630\map\provinces.bmp
+13:26:48.242 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\shadercache\dx11_win32\ps_5_0\00080000FFA310005CF15BD4.scache
+13:26:48.319 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\shadercache\dx11_win32\ps_5_0\00080000FFA310005CF15BD4.scache
+13:26:48.959 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\map\trees.bmp
+13:26:49.089 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\map\trees.bmp
+13:26:49.602 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3685060630\map\unitstacks.txt
+13:26:49.889 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3685060630\map\unitstacks.txt
+13:26:50.089 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\save games\GER_1938_12_29_101.hoi4
+13:26:50.099 POS   -1 / 57392265
+13:26:50.174 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\save games\GER_1938_12_29_101.hoi4
+13:26:50.326 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\save games\ITA_1941_10_12_05.hoi4
+13:26:50.333 POS   -1 / 74376283
+13:26:50.405 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\save games\ITA_1941_10_12_05.hoi4
+13:26:50.640 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\save games\post-formation.hoi4
+13:26:50.647 POS   -1 / 39121314
+13:26:50.723 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\save games\post-formation.hoi4
+13:26:51.739 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\country_selection_bg.dds
+13:26:51.818 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\country_selection_bg.dds
+13:27:23.949 OPEN  C:\Program Files (x86)\Steam\logs\connection_log_1638.txt
+13:27:27.941 CLOSE C:\Program Files (x86)\Steam\logs\connection_log_1638.txt
+13:27:30.498 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\save games\GER_1939_02_17_04.hoi4
+13:27:30.507 POS   1048583 / 83713014
+13:27:30.578 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\save games\GER_1939_02_17_04.hoi4
+13:27:30.659 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\save games\GER_1969_08_25_01.hoi4
+13:27:30.668 POS   -1 / 163631755
+13:27:30.736 POS   1048583 / 163631755
+13:27:30.812 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\save games\GER_1969_08_25_01.hoi4
+13:27:30.896 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\save games\SAM_1964_02_09_07.hoi4
+13:27:30.905 POS   -1 / 135234154
+13:27:30.986 POS   -1 / 135234154
+13:27:31.063 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\save games\SAM_1964_02_09_07.hoi4
+13:27:43.104 OPEN  C:\Program Files (x86)\Steam\logs\connection_log_1638.txt
+13:27:47.293 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\3dviewenv
+13:27:47.298 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\3dviewenv
+13:27:47.533 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\3dviewenv
+13:27:47.537 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\3dviewenv
+13:27:47.542 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\3dviewenv
+13:27:47.545 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\3dviewenv
+13:27:47.549 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\3dviewenv
+13:27:47.627 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\3dviewenv
+13:27:47.632 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\3dviewenv
+13:27:47.636 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\3dviewenv
+13:27:47.720 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\scripted_guis
+13:27:47.724 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3848543775\common\scripted_guis
+13:27:47.728 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2665267027\common\scripted_guis
+13:27:47.733 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2913150560\common\scripted_guis
+13:27:47.737 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3654481928\common\scripted_guis
+13:27:47.740 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3557475095\common\scripted_guis
+13:27:47.744 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3587614321\common\scripted_guis
+13:27:47.748 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3717825492\common\scripted_guis
+13:27:49.054 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\unitcontrol\fuel_strip.dds
+13:27:49.383 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\3dviewenv
+13:27:49.388 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\3dviewenv
+13:27:49.392 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\3dviewenv
+13:27:49.803 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\technologies\support_weapons2.dds
+13:27:49.883 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\technologies\support_weapons2.dds
+13:27:50.785 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\officer_corp\doctrines_officer_corps_button_naval.dds
+13:27:50.866 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\officer_corp\doctrines_officer_corps_button_naval.dds
+13:28:36.509 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\sound\weather\ambient_ocean_01.wav
+13:28:36.588 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\sound\weather\ambient_ocean_01.wav
+13:28:49.039 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3587614321\sound\anschluss.wav
+13:28:49.128 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3587614321\sound\anschluss.wav
+13:29:09.419 CLOSE C:\Program Files (x86)\Steam\logs\connection_log_1638.txt
+13:29:09.425 GROW  random_1.log 36 -> 35
+13:29:09.429 GROW  random_2.log 596 -> 292
+13:29:13.459 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\save games\GER_1936_12_31_05.hoi4
+13:29:13.471 POS   -1 / 71077196
+13:29:13.542 POS   -1 / 71077196
+13:29:13.618 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\save games\GER_1936_12_31_05.hoi4
+13:29:13.700 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\save games\GER_1942_12_19_01.hoi4
+13:29:13.710 POS   1048583 / 66075811
+13:29:13.790 POS   1048583 / 66075811
+13:29:13.869 POS   -1 / 66075811
+13:29:13.945 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\save games\GER_1942_12_19_01.hoi4
+13:29:17.551 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music\internationaleradio\jerusalem.ogg
+13:29:17.556 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\shadercache\dx11_win32\ps_5_0\00080000B4120000006A72B6.scache
+13:29:17.943 CLOSE C:\Program Files (x86)\Steam\logs\gameoverlay_renderer.txt
+13:29:18.019 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\pdxsdk.log
+13:29:18.429 GROW  setup.log 0 -> 163932
+13:29:18.494 GROW  error.log 1884 -> 169123
+13:29:18.499 GROW  game.log 0 -> 973
+13:29:18.504 GROW  graphics.log 0 -> 71
+13:29:18.508 GROW  system.log 1336 -> 20712
+13:29:18.632 GAME EXITED
+13:33:47.297 GAME STARTED pid=28088
+13:33:47.301 initial handles: 0
+13:33:48.201 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV
+13:33:48.205 OPEN  C:\Program Files (x86)\Steam\logs\gameoverlay_renderer.txt
+13:33:48.279 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\message.log
+13:33:48.284 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\code_revisions.log
+13:33:48.290 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\received_commands.log
+13:33:48.296 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\executed_commands.log
+13:33:48.301 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\posted_commands.log
+13:33:48.305 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\system_debug.log
+13:33:48.309 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\scenario_testing.log
+13:33:48.313 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\ai_trace.log
+13:33:48.318 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\game.log
+13:33:48.323 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\ai.log
+13:33:48.327 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\setup.log
+13:33:48.331 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\error.log
+13:33:48.335 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\system.log
+13:33:48.339 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\memory.log
+13:33:48.343 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\time.log
+13:33:48.347 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\sent_commands.log
+13:33:48.350 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\text.log
+13:33:48.355 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\random.log
+13:33:48.358 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\graphics.log
+13:33:48.363 GROW  code_revisions.log 340 -> 0
+13:33:48.367 GROW  error.log 169123 -> 0
+13:33:48.371 GROW  game.log 973 -> 0
+13:33:48.375 GROW  graphics.log 71 -> 0
+13:33:48.379 GROW  setup.log 163932 -> 0
+13:33:48.382 GROW  system.log 20712 -> 0
+13:33:48.451 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\pdxsdk.log
+13:33:49.410 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc034_no_step_back\sound\lit
+13:33:49.487 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc034_no_step_back\sound\lit
+13:33:49.564 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\mod\ugc_3848543775.mod
+13:33:49.639 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\graphics.log
+13:33:49.644 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\random.log
+13:33:49.648 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\text.log
+13:33:49.652 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\sent_commands.log
+13:33:49.657 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\executed_commands.log
+13:33:49.661 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\game.log
+13:33:49.665 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\ai.log
+13:33:49.669 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\setup.log
+13:33:49.674 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\logs\graphics.log
+13:33:49.679 GROW  code_revisions.log 0 -> 340
+13:33:49.683 GROW  error.log 0 -> 1884
+13:33:49.687 GROW  system.log 0 -> 1336
+13:33:50.405 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2668048070\localisation\replace\KR_KX_modifiericons_l_english.yml
+13:33:50.485 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2668048070\localisation\replace\vanilla_modifiericons_l_english.yml
+13:33:50.490 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2668048070\localisation\replace\KR_KX_modifiericons_l_english.yml
+13:33:50.718 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2668048070\localisation\replace\vanilla_modifiericons_l_english.yml
+13:33:51.013 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\equipmentdesigner\tanks\designer\ITA
+13:33:51.091 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3724323029\gfx\interface\goals\????
+13:33:51.096 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\equipmentdesigner\tanks\designer\ITA
+13:33:51.168 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3724323029\gfx\interface\goals\????
+13:33:51.431 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc049_no_compromise_no_surrender\gfx\leaders\PRC
+13:33:51.519 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc049_no_compromise_no_surrender\gfx\leaders\PRC
+13:33:51.780 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\integrated_dlc\dlc023_man_the_guns\music
+13:33:51.784 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc046_graveyard_of_empires\sound
+13:33:51.788 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\integrated_dlc\dlc023_man_the_guns\sound
+13:33:51.792 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc011_german_march_order_music_pack\music
+13:33:51.796 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc012_allied_radio_music_pack\music
+13:33:51.801 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc013_sabaton\music
+13:33:51.805 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc019_sabaton_vol2\music
+13:33:51.809 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc021_anniversary_pack\sound
+13:33:51.814 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc023_man_the_guns\music
+13:33:51.818 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc023_man_the_guns\sound
+13:33:51.822 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc025_axis_armor_pack\sound
+13:33:51.828 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc026_radio_pack\music
+13:33:51.832 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc027_la_resistance_preorder_bonus\music
+13:33:51.836 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc028_la_resistance\music
+13:33:51.840 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc028_la_resistance\sound
+13:33:51.844 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc029_allied_armor_pack\sound
+13:33:51.848 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc030_allied_speeches_pack\music
+13:33:51.852 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc031_battle_for_the_bosporus\music
+13:33:51.855 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc031_battle_for_the_bosporus\sound
+13:33:51.859 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc032_eastern_front_planes_pack\sound
+13:33:51.863 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc033_songs_of_the_eastern_front\music
+13:33:51.867 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc034_no_step_back\music
+13:33:51.871 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc034_no_step_back\sound
+13:33:51.875 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc035_no_step_back_preorder_bonus\music
+13:33:51.879 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc036_by_blood_alone\music
+13:33:51.883 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc036_by_blood_alone\sound
+13:33:51.887 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc037_by_blood_alone_preorder_bonus\music
+13:33:51.891 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc038_arms_against_tyranny\music
+13:33:51.895 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc039_arms_against_tyranny_preorder_bonus\music
+13:33:51.899 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc040_trial_of_allegiance\music
+13:33:51.903 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc040_trial_of_allegiance\sound
+13:33:51.907 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc041_trial_of_allegiance_preorder_bonus\music
+13:33:51.910 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc044_expansion_pass_1_ride_of_the_valkyries\music
+13:33:51.914 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc043_gotterdammerung\sound
+13:33:51.918 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc043_gotterdammerung\music
+13:33:51.922 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3587614321\sound
+13:33:51.925 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc049_no_compromise_no_surrender\sound
+13:33:51.929 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc051_peace_for_our_time\music
+13:33:51.934 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3724323029\music
+13:33:51.938 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc047_prototype_vehicles\sound
+13:33:51.941 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3154234661\sound
+13:33:51.945 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc052_thunder_at_our_gates\music
+13:33:51.949 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc046_graveyard_of_empires\music
+13:33:51.953 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc049_no_compromise_no_surrender\music
+13:33:51.957 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc052_thunder_at_our_gates\sound
+13:33:51.961 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music
+13:33:51.965 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\integrated_dlc\dlc022_waking_the_tiger\music
+13:33:51.969 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\integrated_dlc\dlc020_death_or_dishonor\sound
+13:33:51.973 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\integrated_dlc\dlc020_death_or_dishonor\music
+13:33:51.977 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\integrated_dlc\dlc018_together_for_victory\sound
+13:33:51.980 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\integrated_dlc\dlc018_together_for_victory\music
+13:33:51.983 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\sound
+13:33:51.988 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\integrated_dlc\dlc022_waking_the_tiger\sound
+13:33:51.992 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\music
+13:33:52.061 OPEN  C:\Users\player\AppData\Local\AMD\DxCache\59e9e24b0c72c7f.359ff832892ec937.7b1f799a.dad1858.0.parc
+13:33:52.066 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\music\hoi3\sovietsuite_part2.ogg
+13:33:52.388 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\shadercache\dx11_win32\vs_5_0\0008000004A0000077B86754.scache
+13:33:52.468 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3724323029\music\maintheme.ogg
+13:33:52.685 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music\classical_radio\kyrie_eleison.ogg
+13:33:52.848 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music\classical_radio\kyrie_eleison.ogg
+13:33:52.922 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc023_man_the_guns\interface\mtg_ideas_characters.gfx
+13:33:52.927 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\music\hoi2\war.ogg
+13:33:53.002 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc023_man_the_guns\interface\mtg_ideas_characters.gfx
+13:33:53.006 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\music\hoi2\war.ogg
+13:33:53.093 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3724323029\music\allied_speeches\MacArthur - I Have Returned.ogg
+13:33:53.173 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc026_radio_pack\music\allies\allies_thethoughtofyou.ogg
+13:33:53.179 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3724323029\music\allied_speeches\MacArthur - I Have Returned.ogg
+13:33:53.251 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc026_radio_pack\music\allies\allies_thethoughtofyou.ogg
+13:33:53.328 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc036_by_blood_alone\music\Italy\cittadina_irresistibile.ogg
+13:33:53.410 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc036_by_blood_alone\music\Italy\cittadina_irresistibile.ogg
+13:33:53.483 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc019_sabaton_vol2\music\sbst_uprising.ogg
+13:33:53.566 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc019_sabaton_vol2\music\sbst_uprising.ogg
+13:33:53.641 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music\america_radio\southern_soldier_boy.ogg
+13:33:53.719 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3724323029\music\6_031_song.ogg
+13:33:53.732 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music\america_radio\southern_soldier_boy.ogg
+13:33:53.813 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3724323029\music\6_021_song.ogg
+13:33:53.819 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3724323029\music\6_031_song.ogg
+13:33:53.890 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\interface\integrity\file_integrity_watermark.gui
+13:33:53.897 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3724323029\music\6_021_song.ogg
+13:33:53.970 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\music\hoi3\hoi3maintheme.ogg
+13:33:53.976 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\interface\integrity\file_integrity_watermark.gui
+13:33:54.047 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\integrated_dlc\dlc018_together_for_victory\music\londoninflames.ogg
+13:33:54.053 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\shadercache\dx11_win32\vs_5_0\000800009971000094F3B8DF.scache
+13:33:54.059 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\music\hoi3\hoi3maintheme.ogg
+13:33:54.140 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc023_man_the_guns\gfx\models\units\tanks\generic_amphibious_mechanized_lvt1_idle.anim
+13:33:54.145 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\shadercache\dx11_win32\vs_5_0\0008000033A000009410316B.scache
+13:33:54.155 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music\radio_vienna\tief_drin_im_bohmerwald.ogg
+13:33:54.170 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\integrated_dlc\dlc018_together_for_victory\music\londoninflames.ogg
+13:33:54.265 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music\reichspaktradio\es_war_ein_edelweiss.ogg
+13:33:54.271 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc023_man_the_guns\gfx\models\units\tanks\generic_amphibious_mechanized_lvt1_idle.anim
+13:33:54.276 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\shadercache\dx11_win32\vs_5_0\0008000033A000009410316B.scache
+13:33:54.359 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music\radio_vienna\wacht_an_der_donau.ogg
+13:33:54.364 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\shadercache\dx11_win32\ps_5_0\000800005890000010AB505B.scache
+13:33:54.369 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music\reichspaktradio\es_war_ein_edelweiss.ogg
+13:33:54.436 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music\reveillez_vous_picards.ogg
+13:33:54.448 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music\radio_vienna\wacht_an_der_donau.ogg
+13:33:54.464 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\shadercache\dx11_win32\ps_5_0\000800005890000010AB505B.scache
+13:33:54.547 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc036_by_blood_alone\music\Ethiopia\safer_grounds.ogg
+13:33:54.553 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music\reveillez_vous_picards.ogg
+13:33:54.625 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc036_by_blood_alone\music\Ethiopia\ethiopian_highlands.ogg
+13:33:54.636 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc036_by_blood_alone\music\Ethiopia\safer_grounds.ogg
+13:33:54.720 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc036_by_blood_alone\music\Ethiopia\ethiopian_highlands.ogg
+13:33:54.952 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_RAJ_seven_shackles.dds
+13:33:54.963 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_generic_singapore.dds
+13:33:55.048 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_RAJ_seven_shackles.dds
+13:33:55.058 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_generic_singapore.dds
+13:33:55.139 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\event_report_tileable_midsection.dds
+13:33:55.223 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\event_report_tileable_midsection.dds
+13:33:55.310 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3724323029\gfx\interface\goals\HUN_alliance_with_italy.dds
+13:33:55.388 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc006_soviet_tanks_unit_pack\gfx\models\units\tanks\SOV_super_heavy_armor_attack.anim
+13:33:55.398 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_RAJ_a_private_military.dds
+13:33:55.403 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_NORDIC_com_research.dds
+13:33:55.407 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\equipmentdesigner\tanks\jap\jap_medium_tank_blueprint.dds
+13:33:55.410 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\equipmentdesigner\tanks\ger\ger_light_tank_artillery_engine.dds
+13:33:55.418 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\focusview\titlebar\focus_can_start_joint_AFG_bg.dds
+13:33:55.429 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3724323029\gfx\interface\goals\HUN_alliance_with_italy.dds
+13:33:55.512 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2668048070\gfx\texticons\speed_bicycle_texticon.dds
+13:33:55.523 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc006_soviet_tanks_unit_pack\gfx\models\units\tanks\SOV_super_heavy_armor_attack.anim
+13:33:55.532 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_RAJ_a_private_military.dds
+13:33:55.542 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_NORDIC_com_research.dds
+13:33:55.552 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\equipmentdesigner\tanks\jap\jap_medium_tank_blueprint.dds
+13:33:55.562 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\equipmentdesigner\tanks\ger\ger_light_tank_artillery_engine.dds
+13:33:55.571 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\focusview\titlebar\focus_can_start_joint_AFG_bg.dds
+13:33:55.649 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_JAP_occupy_macau.dds
+13:33:55.654 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_generic_aluminum.dds
+13:33:55.663 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3797575405\gfx\texticons\modifiers\supply_penalties_modifier_texticon.dds
+13:33:55.673 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_ROM_modernize_the_land_forces.dds
+13:33:55.682 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\equipmentdesigner\planes\ger\ger_strat_bomber_2.dds
+13:33:55.692 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_generic_catholic_dominion.dds
+13:33:55.702 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\occupation\large_bar_empty.dds
+13:33:55.712 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_JAP_reorganized_national_government.dds
+13:33:55.721 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_generic_modernize_industry.dds
+13:33:55.731 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2668048070\gfx\texticons\out_of_supply_texticon.dds
+13:33:55.741 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_CHI_mend_the_rift_with_hu.dds
+13:33:55.751 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_generic_democratic_asia.dds
+13:33:55.761 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_generic_vichy_france_triumphant.dds
+13:33:55.840 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_JAP_occupy_macau.dds
+13:33:55.850 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_generic_aluminum.dds
+13:33:55.860 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3797575405\gfx\texticons\modifiers\supply_penalties_modifier_texticon.dds
+13:33:55.870 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_ROM_modernize_the_land_forces.dds
+13:33:55.880 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\equipmentdesigner\planes\ger\ger_strat_bomber_2.dds
+13:33:55.890 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_generic_catholic_dominion.dds
+13:33:55.900 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\occupation\large_bar_empty.dds
+13:33:55.910 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_JAP_reorganized_national_government.dds
+13:33:55.919 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2668048070\gfx\texticons\speed_bicycle_texticon.dds
+13:33:55.930 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2668048070\gfx\texticons\out_of_supply_texticon.dds
+13:33:55.939 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_CHI_mend_the_rift_with_hu.dds
+13:33:55.949 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_generic_vichy_france_triumphant.dds
+13:33:56.027 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_generic_democratic_asia.dds
+13:33:56.109 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\keyicons\n.dds
+13:33:56.119 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3724323029\gfx\interface\goals\GER_expand_ss_recruitment.dds
+13:33:56.129 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\goal_generic_defence.dds
+13:33:56.212 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\keyicons\n.dds
+13:33:56.222 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3724323029\gfx\interface\goals\GER_expand_ss_recruitment.dds
+13:33:56.232 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\goal_generic_defence.dds
+13:33:56.367 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\equipmentdesigner\tanks\sov\sov_medium_tank_artillery_blueprint.dds
+13:33:56.460 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\equipmentdesigner\tanks\sov\sov_medium_tank_artillery_blueprint.dds
+13:33:56.538 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\shadercache\dx11_win32\vs_5_0\00080000E1A00000B0F4B7B8.scache
+13:33:56.615 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\equipmentdesigner\tanks\sov\sov_heavy_tank_artillery_gun.dds
+13:33:56.628 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\shadercache\dx11_win32\vs_5_0\00080000E1A00000B0F4B7B8.scache
+13:33:56.709 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\integrated_dlc\dlc020_death_or_dishonor\gfx\models\units\tanks\CZE_tank_light_lt35_idle.anim
+13:33:56.720 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\equipmentdesigner\tanks\sov\sov_heavy_tank_artillery_gun.dds
+13:33:56.804 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\integrated_dlc\dlc020_death_or_dishonor\gfx\models\units\tanks\CZE_tank_light_lt35_idle.anim
+13:33:57.283 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\equipmentdesigner\tanks\generic\generic_light_tank_engine.dds
+13:33:57.377 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\equipmentdesigner\tanks\generic\generic_light_tank_engine.dds
+13:33:57.762 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\shadercache\dx11_win32\ps_5_0\0008000080120000C67BC495.scache
+13:33:57.839 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\equipmentdesigner\tanks\usa\usa_light_tank_gun.dds
+13:33:57.850 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\shadercache\dx11_win32\ps_5_0\0008000080120000C67BC495.scache
+13:33:57.934 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\equipmentdesigner\tanks\usa\usa_light_tank_gun.dds
+13:33:58.012 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3797575405\gfx\texticons\buildings\naval_supply_hub_building_texticon.dds
+13:33:58.089 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_ETH_amedeos_feast_of_maskal.dds
+13:33:58.100 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3797575405\gfx\texticons\buildings\naval_supply_hub_building_texticon.dds
+13:33:58.182 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\government_in_exile\legitimacy_progress_bar_long.dds
+13:33:58.193 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_ETH_amedeos_feast_of_maskal.dds
+13:33:58.274 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_SMB_purchase_aircraft.dds
+13:33:58.292 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\government_in_exile\legitimacy_progress_bar_long.dds
+13:33:58.366 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3724323029\gfx\interface\goals\GER_safeguard_poland.dds
+13:33:58.379 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_SMB_purchase_aircraft.dds
+13:33:58.474 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\tiles\tiled_focus_bg.dds
+13:33:58.486 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3724323029\gfx\interface\goals\GER_safeguard_poland.dds
+13:33:58.568 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\tiles\tiled_focus_bg.dds
+13:33:58.739 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc049_no_compromise_no_surrender\gfx\loadingscreens\load_ncns_chi.dds
+13:33:58.829 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_FIN_strengthen_military_administration.dds
+13:33:58.842 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc049_no_compromise_no_surrender\gfx\loadingscreens\load_ncns_chi.dds
+13:33:58.925 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_AUS_saurerwerke.dds
+13:33:58.936 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_FIN_strengthen_military_administration.dds
+13:33:59.020 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_AUS_saurerwerke.dds
+13:33:59.189 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_BRA_new_capital.dds
+13:33:59.269 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\goals\focus_BRA_new_capital.dds
+13:33:59.971 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3685060630\map\definition.csv
+13:34:00.052 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3685060630\map\definition.csv
+13:34:00.128 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\shadercache\dx11_win32\ps_5_0\00080000D01210004929D000.scache
+13:34:00.208 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\shadercache\dx11_win32\ps_5_0\00080000D01210004929D000.scache
+13:34:01.215 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc034_no_step_back\gfx\models\units\trains\SOV_train_coal_equipment_1.mesh
+13:34:01.301 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\dlc\dlc034_no_step_back\gfx\models\units\trains\SOV_train_coal_equipment_1.mesh
+13:34:01.549 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\integrated_dlc\dlc022_waking_the_tiger\gfx\models\units\CHI_infantry_common.mesh
+13:34:01.645 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\integrated_dlc\dlc022_waking_the_tiger\gfx\models\units\CHI_infantry_common.mesh
+13:34:01.959 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\entities\units_planes.asset
+13:34:02.033 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\entities\units_planes.asset
+13:34:02.417 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\script_constants
+13:34:02.421 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\strategic_locations
+13:34:02.425 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\keybinds
+13:34:02.560 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\special_projects\projects
+13:34:02.564 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3557475095\common\scripted_effects
+13:34:02.568 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3717825492\common\scripted_effects
+13:34:02.572 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\ideologies
+13:34:02.576 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2665267027\common\scripted_effects
+13:34:02.580 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3758302215\common\ideologies
+13:34:02.584 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3587614321\common\scripted_effects
+13:34:02.588 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3446246309\common\special_projects\projects
+13:34:02.591 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\mtth
+13:34:02.595 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\scientist_traits
+13:34:02.607 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2913150560\common\scripted_effects
+13:34:02.611 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3848543775\common\scripted_effects
+13:34:02.615 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\country_tag_aliases
+13:34:02.619 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\scripted_effects
+13:34:02.623 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3685060630\common\scripted_effects
+13:34:02.627 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\frontend\backgrounds
+13:34:02.630 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\special_projects\specialization
+13:34:02.634 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3654481928\common\scripted_effects
+13:34:02.638 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3446246309\common\scripted_effects
+13:34:02.719 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\equipment_groups
+13:34:02.723 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\military_industrial_organization\ai_bonus_weights
+13:34:02.726 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\scorers\country
+13:34:02.966 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\military_industrial_organization\organizations
+13:34:02.971 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3446246309\common\military_industrial_organization\organizations
+13:34:03.639 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\doctrines\folders
+13:34:03.716 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\doctrines\subdoctrines\land
+13:34:03.721 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\doctrines\subdoctrines
+13:34:03.725 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3446246309\common\special_projects\prototype_rewards
+13:34:03.728 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\doctrines\subdoctrines\sea
+13:34:03.732 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\doctrines\tracks
+13:34:03.735 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\doctrines\subdoctrines\special_forces
+13:34:03.740 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\special_projects\prototype_rewards
+13:34:03.743 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\doctrines\subdoctrines\air
+13:34:03.748 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\doctrines\grand_doctrines
+13:34:03.823 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\ai_navy\taskforce
+13:34:03.827 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\ai_navy\goals
+13:34:03.831 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\military_industrial_organization\policies
+13:34:03.835 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\ai_navy\fleet
+13:34:03.839 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\collections
+13:34:04.178 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\raids\categories
+13:34:04.182 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\raids
+13:34:04.646 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\operation_tokens
+13:34:04.708 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\operation_phases
+13:34:04.714 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\operations
+13:34:04.989 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\factions\rules
+13:34:04.993 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\factions\member_upgrades\member_groups
+13:34:04.997 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\factions\goals
+13:34:05.000 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\factions\member_upgrades
+13:34:05.004 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\factions\rules\groups
+13:34:05.008 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\factions\templates
+13:34:05.012 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\factions\icons
+13:34:05.016 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\ai_faction_theaters
+13:34:05.176 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\focus_inlay_windows
+13:34:06.905 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3587614321\common\scripted_localisation
+13:34:06.911 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2665267027\common\scripted_localisation
+13:34:06.915 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3654481928\common\scripted_localisation
+13:34:06.918 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2913150560\common\scripted_localisation
+13:34:06.922 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\scripted_localisation
+13:34:06.926 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3717825492\common\scripted_localisation
+13:34:06.929 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3557475095\common\scripted_localisation
+13:34:06.932 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3848543775\common\scripted_localisation
+13:34:08.328 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3685060630\events
+13:34:08.333 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3848543775\events
+13:34:08.409 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\events
+13:34:08.413 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2913150560\events
+13:34:08.418 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3654481928\events
+13:34:08.422 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3587614321\events
+13:34:11.563 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2177144321\gfx\flags\medium\BRI_democratic.tga
+13:34:11.572 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2177144321\gfx\flags\medium\YAM_democratic.tga
+13:34:11.661 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2177144321\gfx\flags\medium\BRI_democratic.tga
+13:34:11.672 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2177144321\gfx\flags\medium\YAM_democratic.tga
+13:34:11.828 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\career_profile_0000000000000000_v3.pr
+13:34:11.915 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\career_profile_0000000000000000_v3.pr
+13:34:12.312 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\career_profile\profile_backgrounds\profile_background_5_3.dds
+13:34:12.394 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\career_profile\profile_backgrounds\profile_background_5_3.dds
+13:34:12.633 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\history\states
+13:34:12.723 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\combat_tactics.txt
+13:34:12.736 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\history\states
+13:34:12.817 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\decisions\SPR.txt
+13:34:12.829 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\combat_tactics.txt
+13:34:12.914 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\decisions\SPR.txt
+13:34:13.316 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\countries\Rhineland.txt
+13:34:13.426 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\countries\Rhineland.txt
+13:34:13.986 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3717825492\common\scripted_effects\endonyms_finnish.txt
+13:34:14.086 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3717825492\common\scripted_effects\endonyms_finnish.txt
+13:34:14.172 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\history\states\162-Tuscany.txt
+13:34:14.182 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\scripted_localisation\FR_SCRIPTING_FULL_AUTOMATED.txt
+13:34:14.265 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3685060630\history\states\1125-BasutolandSwaziland.txt
+13:34:14.276 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\history\states\162-Tuscany.txt
+13:34:14.285 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\scripted_localisation\FR_SCRIPTING_FULL_AUTOMATED.txt
+13:34:14.375 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3685060630\history\states\1125-BasutolandSwaziland.txt
+13:34:14.765 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\history\states\309-Dutch SA.txt
+13:34:14.877 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\history\states\309-Dutch SA.txt
+13:34:15.509 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\map\heightmap.bmp
+13:34:15.595 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\map\rivers.bmp
+13:34:15.604 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\history\states\933-Shetland.txt
+13:34:15.615 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\map\heightmap.bmp
+13:34:15.707 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\map\rivers.bmp
+13:34:15.717 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\history\states\933-Shetland.txt
+13:34:15.878 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\history\units\ELS_1939.txt
+13:34:15.962 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\history\units\ELS_1939.txt
+13:34:18.416 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\shadercache\dx11_win32\vs_5_0\000800007064000002F7BA5B.scache
+13:34:18.561 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\shadercache\dx11_win32\vs_5_0\000800007064000002F7BA5B.scache
+13:34:19.780 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3685060630\map\unitstacks.txt
+13:34:19.862 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3685060630\map\unitstacks.txt
+13:34:20.016 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\save games\ENG_1938_10_18_14.hoi4
+13:34:20.024 POS   -1 / 59360631
+13:34:20.099 POS   -1 / 59360631
+13:34:20.176 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\save games\ENG_1938_10_18_14.hoi4
+13:34:20.253 OPEN  C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\save games\GER_1939_04_02_14.hoi4
+13:34:20.261 POS   -1 / 64703894
+13:34:20.351 POS   -1 / 64703894
+13:34:20.429 POS   1048576 / 64703894
+13:34:20.506 POS   -1 / 64703894
+13:34:20.591 POS   -1 / 64703894
+13:34:20.680 CLOSE C:\Users\player\Documents\Paradox Interactive\Hearts of Iron IV\save games\GER_1939_04_02_14.hoi4
+13:35:01.578 OPEN  C:\Program Files (x86)\Steam\logs\connection_log_1638.txt
+13:35:09.104 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\minimap\ping_circle.dds
+13:35:09.182 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\3dviewenv
+13:35:09.445 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\3dviewenv
+13:35:09.449 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\3dviewenv
+13:35:09.453 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\3dviewenv
+13:35:09.525 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\3dviewenv
+13:35:09.530 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\3dviewenv
+13:35:09.534 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\3dviewenv
+13:35:09.603 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2913150560\common\scripted_guis
+13:35:09.611 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3848543775\common\scripted_guis
+13:35:09.617 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3717825492\common\scripted_guis
+13:35:09.622 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3557475095\common\scripted_guis
+13:35:09.626 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2665267027\common\scripted_guis
+13:35:09.630 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3587614321\common\scripted_guis
+13:35:09.634 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\common\scripted_guis
+13:35:09.639 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3654481928\common\scripted_guis
+13:35:09.642 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\3dviewenv
+13:35:09.646 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\3dviewenv
+13:35:11.238 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\3dviewenv
+13:35:11.472 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\3dviewenv
+13:35:11.476 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\3dviewenv
+13:35:11.480 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\3dviewenv
+13:35:12.049 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\technologies\ger_adv_light_tank.dds
+13:35:12.127 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\technologies\ger_adv_light_tank.dds
+13:35:12.983 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\modifiers\MODIFIER_PLANNING_SPEED.dds
+13:35:13.062 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\modifiers\MODIFIER_PLANNING_SPEED.dds
+13:35:15.555 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\chat_whisper_icon.dds
+13:35:15.637 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\chat_whisper_icon.dds
+13:36:03.566 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\models\buildings\naval_normal.dds
+13:36:03.645 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\models\buildings\naval_normal.dds
+13:36:41.159 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music\reichspaktradio\alter_jagermarsch.ogg
+13:36:41.165 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3724323029\music\maintheme.ogg
+13:39:01.615 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music\reichspaktradio\ein_heller_und_ein_batzen.ogg
+13:39:01.621 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music\reichspaktradio\alter_jagermarsch.ogg
+13:41:04.554 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\sound\weather\ambient_ocean_01.wav
+13:41:04.634 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\sound\weather\ambient_ocean_01.wav
+13:41:28.588 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3724323029\gfx\leaders\PER\portrait_PER_reza_shah_pahlavi.dds
+13:41:28.670 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\3724323029\gfx\leaders\PER\portrait_PER_reza_shah_pahlavi.dds
+13:41:54.704 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music\reichspaktradio\in_einem_polenstadtchen.ogg
+13:41:54.711 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music\reichspaktradio\ein_heller_und_ein_batzen.ogg
+13:42:23.446 OPEN  C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\ideas\idea_CHI_illicit_trade_1.dds
+13:42:23.526 CLOSE C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV\gfx\interface\ideas\idea_CHI_illicit_trade_1.dds
+13:44:13.665 OPEN  C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music\reichspaktradio\helenenmarsch.ogg
+13:44:13.672 CLOSE C:\Program Files (x86)\Steam\steamapps\workshop\content\394360\2846552125\music\reichspaktradio\in_einem_polenstadtchen.ogg
+13:45:45.510 end
