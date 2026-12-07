@@ -61,7 +61,10 @@ const STARTUP_FOLDERS_DONE: u8 = 71;
 pub struct Campaign {
     pub tag: String,
     pub country: String,
+    /// The ruling party's ideology, e.g. `Fascism`.
     pub ideology: String,
+    /// The leader's, e.g. `Nazism`. Only read from the save when it's shown.
+    pub sub_ideology: Option<String>,
     /// In the game's language, e.g. `January 1936`.
     pub date: Option<String>,
     /// In the game's language, e.g. `Elite`.

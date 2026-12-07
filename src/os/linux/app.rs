@@ -138,6 +138,7 @@ impl App {
                     tray::ID_IDEOLOGY => c.show_ideology = !c.show_ideology,
                     tray::ID_DATE => c.show_date = !c.show_date,
                     tray::ID_DIFFICULTY => c.show_difficulty = !c.show_difficulty,
+                    tray::ID_SUB_IDEOLOGY => c.show_sub_ideology = !c.show_sub_ideology,
                     _ => {}
                 }),
             }
@@ -157,6 +158,7 @@ impl App {
             show_ideology: c.show_ideology,
             show_date: c.show_date,
             show_difficulty: c.show_difficulty,
+            show_sub_ideology: c.show_sub_ideology,
             start_on_login: autostart::is_enabled(),
         }
     }

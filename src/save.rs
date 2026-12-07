@@ -301,15 +301,52 @@ fn parse_text(buf: &[u8]) -> Result<SaveHeader, SaveError> {
 // `democratic`) is not in the header. It sits in the player's country, in
 // `politics = { parties = { <party> = { country_leader = { { ideology = ...`.
 // Countries are far into the file (up to 95% of it in a big modded save), so
-// the file is streamed in small chunks and searched for two byte patterns
-// instead of being parsed: the player's country, then its politics block.
+// the file is streamed in small chunks and searched for byte patterns
+// instead of being parsed.
+//
+// The first save is searched from the top: the player's country, then its
+// politics block. After that, [`Spot`] remembers where the block was and
+// which characters lead its parties. The next save is searched outward from
+// there. A politics block is taken as the player's when it names one of the
+// same party leaders and the player's country starts about as far before it
+// as last time. Ids alone aren't enough: they are handed out in order at game
+// start, so in another campaign the same numbers can belong to someone else.
+// So an autosave usually costs two small reads.
 
 /// `TAG = { <first field of a country> =`, minus the leading string token.
 const COUNTRY: [u8; 8] = [0x01, 0x00, 0x03, 0x00, 0xb0, 0x30, 0x01, 0x00];
 /// `politics = { parties = {`
 const POLITICS: [u8; 12] = [0xfa, 0x2f, 0x01, 0x00, 0x03, 0x00, 0xf8, 0x2f, 0x01, 0x00, 0x03, 0x00];
 const F_LEADERS: u16 = 0x3035;
+const F_CHARACTER: u16 = 0x4c16;
+const F_ID: u16 = 0x000b;
 const CHUNK: usize = 64 * 1024;
+/// How far from the last spot to look before searching the whole file.
+const WINDOWS: [u64; 3] = [64 * 1024, 1024 * 1024, 8 * 1024 * 1024];
+/// How far the country's start may have moved relative to its politics.
+const COUNTRY_WINDOWS: [u64; 2] = [64 * 1024, 1024 * 1024];
+
+/// Where the player's politics block was in the last save read.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Spot {
+    tag: String,
+    /// Offset of the politics block.
+    at: u64,
+    /// How far before it the country starts.
+    back: u64,
+    leaders: Vec<u32>,
+}
+
+struct Found {
+    country: u64,
+    at: u64,
+    politics: Politics,
+}
+
+enum Hit<'a> {
+    Country(&'a [u8]),
+    Politics,
+}
 
 /// The tag of a country block starting at `w`, if one does.
 fn country_at(w: &[u8]) -> Option<&[u8]> {
@@ -320,75 +357,148 @@ fn country_at(w: &[u8]) -> Option<&[u8]> {
 }
 
 /// The current leader's ideology for `party` in `tag`'s politics, e.g.
-/// `nazism`, and where the country starts. Pass that offset back as `hint`
-/// next time: the country moves little between saves, so the search starts
-/// just before it instead of at the top of the file.
-pub fn read_leader_ideology(path: &Path, tag: &str, party: &str, hint: u64) -> Option<(String, u64)> {
+/// `nazism`. `spot` carries what was learned from the last save to the next.
+pub fn read_leader_ideology(path: &Path, tag: &str, party: &str, spot: &mut Option<Spot>) -> Option<String> {
     let mut file = File::open(path).ok()?;
     let mut head = [0u8; 7];
     file.read_exact(&mut head).ok()?;
     if &head != b"HOI4bin" || tag.len() != 3 {
         return None;
     }
-    let from = hint.saturating_sub(hint / 8 + 1024 * 1024);
-    let (country, politics) = match find_politics(&mut file, tag.as_bytes(), from) {
-        Some(found) => found,
-        None if from > 0 => find_politics(&mut file, tag.as_bytes(), 0)?,
-        None => return None,
+    let near = spot.as_ref().filter(|s| s.tag == tag && !s.leaders.is_empty());
+    let found = near
+        .and_then(|s| near_last(&mut file, s, party.as_bytes()))
+        .or_else(|| from_top(&mut file, tag.as_bytes(), party.as_bytes()));
+    let Some(Found { country, at, politics }) = found else {
+        *spot = None;
+        return None;
     };
-    file.seek(SeekFrom::Start(politics)).ok()?;
-    let mut buf = Vec::with_capacity(CHUNK);
-    file.take(CHUNK as u64).read_to_end(&mut buf).ok()?;
-    Some((leader_in_politics(&buf, party.as_bytes())?, country))
+    *spot = Some(Spot { tag: tag.to_string(), at, back: at - country, leaders: politics.leaders });
+    politics.leader
 }
 
-/// Streams the file from `from` and returns where the country `tag` starts
-/// and where its politics block starts. `None` if another country starts
-/// first or the file ends.
-fn find_politics(file: &mut File, tag: &[u8], from: u64) -> Option<(u64, u64)> {
+/// Looks around the last spot for a politics block led by the same people,
+/// in the same country.
+fn near_last(file: &mut File, last: &Spot, party: &[u8]) -> Option<Found> {
+    for w in WINDOWS {
+        let mut found = None;
+        scan(file, last.at.saturating_sub(w), last.at + w, |file, at, hit| {
+            if let Hit::Politics = hit
+                && let Some(politics) = politics_at(file, at, party)
+                && politics.leaders.iter().any(|id| last.leaders.contains(id))
+                && let Some(country) = country_before(file, at, last)
+            {
+                found = Some(Found { country, at, politics });
+                return true;
+            }
+            false
+        })?;
+        if found.is_some() {
+            return found;
+        }
+    }
+    None
+}
+
+/// Where `last.tag` starts, if it is the last country to start before the
+/// politics block at `at`, looking around where it started last time.
+fn country_before(file: &mut File, at: u64, last: &Spot) -> Option<u64> {
+    let expect = at.checked_sub(last.back)?;
+    for w in COUNTRY_WINDOWS {
+        let mut ours = None;
+        scan(file, expect.saturating_sub(w), (expect + w).min(at), |_, c, hit| {
+            if let Hit::Country(t) = hit {
+                ours = (t == last.tag.as_bytes()).then_some(c);
+            }
+            false
+        })?;
+        if ours.is_some() {
+            return ours;
+        }
+    }
+    None
+}
+
+/// Finds the country `tag`, then the first politics block after it.
+fn from_top(file: &mut File, tag: &[u8], party: &[u8]) -> Option<Found> {
+    let mut country = None;
+    let mut found = None;
+    scan(file, 0, u64::MAX, |file, at, hit| match hit {
+        Hit::Country(t) => {
+            // Another country starting first means ours has no politics.
+            let stop = country.is_some();
+            country = (t == tag).then_some(at);
+            stop
+        }
+        Hit::Politics => match country {
+            Some(c) => {
+                found = politics_at(file, at, party).map(|politics| Found { country: c, at, politics });
+                true
+            }
+            None => false,
+        },
+    })?;
+    found
+}
+
+/// Streams `from..to` in chunks and calls `on` for every pattern, with the
+/// file offset where it starts, until `on` returns true. The file is handed
+/// back so `on` can read around; the scan seeks back afterwards.
+fn scan(file: &mut File, from: u64, to: u64, mut on: impl FnMut(&mut File, u64, Hit) -> bool) -> Option<()> {
     const KEEP: usize = 15; // longest pattern, so matches across chunks aren't missed
-    file.seek(SeekFrom::Start(from)).ok()?;
     let mut buf = vec![0u8; CHUNK + KEEP];
     let mut len = 0;
     let mut base = from; // file offset of buf[0]
-    let mut country = None;
-    loop {
+    file.seek(SeekFrom::Start(from)).ok()?;
+    while base < to {
         let n = file.read(&mut buf[len..]).ok()?;
         let eof = n == 0;
         len += n;
         // Only start a match where the whole pattern is in the buffer, unless the file ended.
         let end = if eof { len } else { len.saturating_sub(KEEP) };
+        let end = end.min(usize::try_from(to - base).unwrap_or(usize::MAX));
         for i in 0..end {
             let w = &buf[i..len];
-            match w[0] {
-                0x0f | 0x17 => {
-                    if let Some(t) = country_at(w) {
-                        if country.is_some() {
-                            return None;
-                        }
-                        if t == tag {
-                            country = Some(base + i as u64);
-                        }
-                    }
+            let hit = match w[0] {
+                0x0f | 0x17 => country_at(w).map(Hit::Country),
+                0xfa if w.starts_with(&POLITICS) => Some(Hit::Politics),
+                _ => None,
+            };
+            if let Some(hit) = hit {
+                let resume = file.stream_position().ok()?;
+                if on(file, base + i as u64, hit) {
+                    return Some(());
                 }
-                0xfa if country.is_some() && w.starts_with(&POLITICS) => {
-                    return Some((country?, base + i as u64));
-                }
-                _ => {}
+                file.seek(SeekFrom::Start(resume)).ok()?;
             }
         }
         if eof {
-            return None;
+            break;
         }
         buf.copy_within(end..len, 0);
         base += end as u64;
         len -= end;
     }
+    Some(())
 }
 
-/// `buf` starts with [`POLITICS`]. Finds
-/// `<party> = { ... country_leader = { { ideology = X` and returns X.
-fn leader_in_politics(buf: &[u8], party: &[u8]) -> Option<String> {
+fn politics_at(file: &mut File, at: u64, party: &[u8]) -> Option<Politics> {
+    file.seek(SeekFrom::Start(at)).ok()?;
+    let mut buf = Vec::with_capacity(CHUNK);
+    file.take(CHUNK as u64).read_to_end(&mut buf).ok()?;
+    read_politics(&buf, party)
+}
+
+#[derive(Debug, Default, PartialEq)]
+struct Politics {
+    /// `party`'s current leader's ideology.
+    leader: Option<String>,
+    /// Ids of every party's leaders.
+    leaders: Vec<u32>,
+}
+
+/// `buf` starts with [`POLITICS`]. Reads up to the end of `parties`.
+fn read_politics(buf: &[u8], party: &[u8]) -> Option<Politics> {
     #[derive(Clone, Copy, PartialEq)]
     enum Key<'a> {
         Tok(u16),
@@ -396,6 +506,7 @@ fn leader_in_politics(buf: &[u8], party: &[u8]) -> Option<String> {
         None,
     }
     let mut r = Reader { buf, pos: POLITICS.len() };
+    let mut out = Politics::default();
     let mut path: Vec<Key> = Vec::new(); // inside `parties`
     let mut key = Key::None;
     let mut after_equals = false;
@@ -410,8 +521,9 @@ fn leader_in_politics(buf: &[u8], party: &[u8]) -> Option<String> {
                 key = Key::None;
             }
             T_CLOSE => {
-                // Closing `parties` means the party has no leader.
-                path.pop()?;
+                if path.pop().is_none() {
+                    return Some(out); // end of `parties`
+                }
                 key = Key::None;
             }
             _ => {
@@ -425,15 +537,16 @@ fn leader_in_politics(buf: &[u8], party: &[u8]) -> Option<String> {
                     }
                 };
                 if after_equals {
-                    let leader = matches!(
-                        path.as_slice(),
-                        [Key::Str(p), Key::Tok(F_LEADERS), Key::None] if *p == party
-                    );
-                    if leader
-                        && key == Key::Tok(F_IDEOLOGY)
-                        && let Value::Str(s) = v
-                    {
-                        return Some(String::from_utf8_lossy(s).into_owned()).filter(|s| !s.is_empty());
+                    match (path.as_slice(), key, v) {
+                        ([Key::Str(p), Key::Tok(F_LEADERS), Key::None], Key::Tok(F_IDEOLOGY), Value::Str(s))
+                            if *p == party && out.leader.is_none() && !s.is_empty() =>
+                        {
+                            out.leader = Some(String::from_utf8_lossy(s).into_owned());
+                        }
+                        ([.., Key::Tok(F_CHARACTER)], Key::Tok(F_ID), Value::Int(id)) => {
+                            out.leaders.extend(u32::try_from(id).ok());
+                        }
+                        _ => {}
                     }
                     key = Key::None;
                 } else if let Value::Str(s) = v {
@@ -443,7 +556,7 @@ fn leader_in_politics(buf: &[u8], party: &[u8]) -> Option<String> {
         }
         after_equals = false;
     }
-    None
+    None // cut off before the end
 }
 
 #[cfg(test)]
@@ -516,7 +629,7 @@ mod tests {
         assert!(h.ironman);
     }
 
-    /// Writes a binary token stream: `#hex` ids, `=`, `{`, `}` and strings.
+    /// Writes a binary token stream: `#hex` ids, `=`, `{`, `}`, `u:N` numbers and strings.
     fn binary(parts: &[&str]) -> Vec<u8> {
         let mut out = Vec::new();
         for p in parts {
@@ -526,6 +639,11 @@ mod tests {
                 "}" => Some(T_CLOSE),
                 _ => p.strip_prefix('#').map(|h| u16::from_str_radix(h, 16).unwrap()),
             };
+            if let Some(n) = p.strip_prefix("u:") {
+                out.extend(T_U32.to_le_bytes());
+                out.extend(n.parse::<u32>().unwrap().to_le_bytes());
+                continue;
+            }
             match tok {
                 Some(t) => out.extend(t.to_le_bytes()),
                 None => {
@@ -538,97 +656,219 @@ mod tests {
         out
     }
 
+    /// A politics block whose `fascism` party is led by `leader` (character `id`).
+    fn politics(leader: &str, id: u32) -> Vec<u8> {
+        let id = format!("u:{id}");
+        let mut p = POLITICS.to_vec();
+        p.extend(binary(&[
+            "fascism", "=", "{", "#3035", "=", "{", "{", "#2e3e", "=", leader, "#4c16", "=", "{", "#000b", "=", &id,
+            "#00e1", "=", "u:73", "}", "}", "}", "}", "}", "#3008", "=", "fascism", "}",
+        ]));
+        p
+    }
+
+    fn country(tag: &str) -> Vec<u8> {
+        let mut c = binary(&[tag]);
+        c.extend(COUNTRY);
+        c.extend(T_I32.to_le_bytes());
+        c.extend(5i32.to_le_bytes());
+        c
+    }
+
     #[test]
     fn leader_of_the_ruling_party() {
         let mut buf = POLITICS.to_vec();
         buf.extend(binary(&[
-            "democratic", "=", "{", "#3035", "=", "{", "{", "#2e3e", "=", "conservatism", "}", "}", "}",
-            "fascism", "=", "{", "#2c8d", "=", "{", "#2e3e", "=", "decoy", "}",
-            "#3035", "=", "{", "{", "#4c16", "=", "{", "#2e3e", "=", "decoy", "}", "#2e3e", "=", "nazism", "}",
-            "{", "#2e3e", "=", "second", "}", "}", "}",
-            "neutrality", "=", "{", "}", "}", "#3008", "=", "fascism", "}",
+            "democratic",
+            "=",
+            "{",
+            "#3035",
+            "=",
+            "{",
+            "{",
+            "#2e3e",
+            "=",
+            "conservatism",
+            "#4c16",
+            "=",
+            "{",
+            "#000b",
+            "=",
+            "u:10",
+            "#00e1",
+            "=",
+            "u:73",
+            "}",
+            "}",
+            "}",
+            "}",
+            "fascism",
+            "=",
+            "{",
+            "#2c8d",
+            "=",
+            "{",
+            "#2e3e",
+            "=",
+            "decoy",
+            "}",
+            "#3035",
+            "=",
+            "{",
+            "{",
+            "#4c16",
+            "=",
+            "{",
+            "#000b",
+            "=",
+            "u:11",
+            "}",
+            "#2e3e",
+            "=",
+            "nazism",
+            "}",
+            "{",
+            "#2e3e",
+            "=",
+            "second",
+            "}",
+            "}",
+            "}",
+            "neutrality",
+            "=",
+            "{",
+            "}",
+            "}",
+            "#3008",
+            "=",
+            "fascism",
+            "}",
         ]));
-        assert_eq!(leader_in_politics(&buf, b"fascism").as_deref(), Some("nazism"));
-        assert_eq!(leader_in_politics(&buf, b"democratic").as_deref(), Some("conservatism"));
-        assert_eq!(leader_in_politics(&buf, b"neutrality"), None);
-        assert_eq!(leader_in_politics(&buf, b"communism"), None);
-        assert_eq!(leader_in_politics(&buf[..buf.len() / 2], b"neutrality"), None);
+        let p = read_politics(&buf, b"fascism").unwrap();
+        assert_eq!(p, Politics { leader: Some("nazism".into()), leaders: vec![10, 11] });
+        assert_eq!(read_politics(&buf, b"democratic").unwrap().leader.as_deref(), Some("conservatism"));
+        assert_eq!(read_politics(&buf, b"neutrality").unwrap().leader, None);
+        assert_eq!(read_politics(&buf, b"communism").unwrap().leader, None);
+        assert_eq!(read_politics(&buf[..buf.len() / 2], b"fascism"), None);
     }
 
     #[test]
-    fn country_and_politics_found_across_chunks() {
+    fn found_from_the_top_then_near_the_last_spot() {
         let dir = std::env::temp_dir().join(format!("hoi4p-leader-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
-        let country = |tag: &str| {
-            let mut c = binary(&[tag]);
-            c.extend(COUNTRY);
-            c.extend(T_I32.to_le_bytes());
-            c.extend(5i32.to_le_bytes());
-            c
+        let write = |name: &str, save: &[u8]| {
+            let path = dir.join(name);
+            std::fs::write(&path, save).unwrap();
+            path
         };
-        let politics = |sub: &str| {
-            let mut p = POLITICS.to_vec();
-            p.extend(binary(&["fascism", "=", "{", "#3035", "=", "{", "{", "#2e3e", "=", sub, "}", "}", "}", "}"]));
-            p
-        };
+
+        // First save: three countries, ITA's start and politics across chunk boundaries.
         let mut save = b"HOI4bin".to_vec();
         save.extend(country("GER"));
-        save.extend(politics("nazism"));
-        // Pad so the next country and its politics straddle chunk boundaries.
+        save.extend(politics("nazism", 1));
         save.resize(CHUNK * 3 - 9, 0);
         save.extend(country("ITA"));
         save.resize(CHUNK * 5 - 5, 0);
-        save.extend(politics("fascism_ideology"));
+        let ita_at = save.len() as u64;
+        save.extend(politics("fascism_ideology", 7));
         save.extend(country("JAP"));
-        let path = dir.join("a.hoi4");
-        std::fs::write(&path, &save).unwrap();
+        let first = write("a.hoi4", &save);
 
-        let (l, at) = read_leader_ideology(&path, "ITA", "fascism", 0).unwrap();
-        assert_eq!(l, "fascism_ideology");
-        assert_eq!(at, CHUNK as u64 * 3 - 9);
-        // From a hint past the country, and one right on it.
-        assert_eq!(read_leader_ideology(&path, "ITA", "fascism", 10_000_000_000).unwrap(), (l.clone(), at));
-        assert_eq!(read_leader_ideology(&path, "ITA", "fascism", at).unwrap(), (l, at));
-        assert_eq!(read_leader_ideology(&path, "GER", "fascism", 0).unwrap().0, "nazism");
+        let mut spot = None;
+        assert_eq!(read_leader_ideology(&first, "ITA", "fascism", &mut spot).as_deref(), Some("fascism_ideology"));
+        let ita_starts = CHUNK as u64 * 3 - 9;
+        assert_eq!(spot, Some(Spot { tag: "ITA".into(), at: ita_at, back: ita_at - ita_starts, leaders: vec![7] }));
+
+        // Next save: everything moved 300 KB on and ITA has a new leader
+        // (same character). Another country's politics sits right on the old
+        // spot and shares a leader id; it is skipped because it isn't ITA's.
+        let shift = 300 * 1024;
+        let mut next = b"HOI4bin".to_vec();
+        next.resize(ita_at as usize, 0);
+        next.extend(politics("nazism", 7));
+        next.resize((ita_starts + shift) as usize, 0);
+        next.extend(country("ITA"));
+        next.resize((ita_at + shift) as usize, 0);
+        next.extend(politics("integralism", 7));
+        next.extend(country("JAP"));
+        let next = write("b.hoi4", &next);
+        let mut s = spot.clone();
+        assert_eq!(read_leader_ideology(&next, "ITA", "fascism", &mut s).as_deref(), Some("integralism"));
+        assert_eq!(s.as_ref().unwrap().at, ita_at + shift);
+        // Found by the search near the spot, not from the top.
+        let last = spot.clone().unwrap();
+        let mut f = File::open(&next).unwrap();
+        let near = near_last(&mut f, &last, b"fascism").unwrap();
+        assert_eq!((near.country, near.at), (ita_starts + shift, ita_at + shift));
+        // Ids match GER's politics, but the country before it is GER, not
+        // ITA (the case of a spot left over from another campaign).
+        let ger_at = 7 + country("GER").len() as u64;
+        let stale = Spot { tag: "ITA".into(), at: ger_at, back: ger_at - 7, leaders: vec![1] };
+        let mut f = File::open(&first).unwrap();
+        assert!(near_last(&mut f, &stale, b"fascism").is_none());
+        let ger = Spot { tag: "GER".into(), ..stale };
+        assert_eq!(near_last(&mut f, &ger, b"fascism").unwrap().politics.leader.as_deref(), Some("nazism"));
+
+        // Spot for another campaign or country: searched from the top.
+        let mut other = Some(Spot { tag: "ITA".into(), at: 50, back: 10, leaders: vec![99] });
+        assert_eq!(read_leader_ideology(&first, "ITA", "fascism", &mut other).as_deref(), Some("fascism_ideology"));
+        let mut ger = spot.clone();
+        assert_eq!(read_leader_ideology(&first, "GER", "fascism", &mut ger).as_deref(), Some("nazism"));
+        assert_eq!(ger.unwrap().tag, "GER");
+
         // JAP has no politics before the file ends; SOV doesn't exist.
-        assert_eq!(read_leader_ideology(&path, "JAP", "fascism", 0), None);
-        assert_eq!(read_leader_ideology(&path, "SOV", "fascism", 0), None);
+        let mut s = spot.clone();
+        assert_eq!(read_leader_ideology(&first, "JAP", "fascism", &mut s), None);
+        assert_eq!(s, None);
+        assert_eq!(read_leader_ideology(&first, "SOV", "fascism", &mut None), None);
         std::fs::remove_dir_all(&dir).unwrap();
     }
 
-    /// Every binary save in your own save folder: `cargo test -- --ignored --nocapture`.
+    /// Every binary save in your own save folder: `cargo test --release -- --ignored --nocapture`.
     #[test]
     #[ignore]
     fn leader_in_all_local_saves() {
         use std::time::{Duration, Instant};
         let dir = crate::paths::user_dir().unwrap().join("save games");
-        let (mut n, mut total, mut warm_total) = (0, Duration::ZERO, Duration::ZERO);
+        let mut saves: Vec<_> = std::fs::read_dir(dir)
+            .unwrap()
+            .flatten()
+            .map(|e| e.path())
+            .filter(|p| p.extension().is_some_and(|x| x == "hoi4"))
+            .collect();
+        saves.sort_by_key(|p| std::fs::metadata(p).unwrap().modified().unwrap());
+        let (mut top, mut again, mut chained) = (Duration::ZERO, Duration::ZERO, Duration::ZERO);
         let mut slowest = (Duration::ZERO, String::new());
-        for e in std::fs::read_dir(dir).unwrap().flatten() {
-            let p = e.path();
-            if p.extension().is_none_or(|x| x != "hoi4") {
-                continue;
+        let mut carried = None;
+        for p in &saves {
+            let h = read_header_file(p).unwrap();
+            let time = |spot: &mut Option<Spot>| {
+                let t = Instant::now();
+                let l = read_leader_ideology(p, &h.player, &h.ideology, spot);
+                (l.unwrap_or_else(|| panic!("{}: no leader for {} {}", p.display(), h.player, h.ideology)), t.elapsed())
+            };
+            let mut spot = None;
+            let (leader, t) = time(&mut spot);
+            top += t;
+            // The same save again with its own spot: an autosave where nothing moved.
+            let (l, t) = time(&mut spot);
+            assert_eq!(l, leader);
+            again += t;
+            // Carrying the spot over from the previous save, as one session does.
+            let before = carried.clone();
+            let (l, t) = time(&mut carried);
+            assert_eq!(l, leader, "{} after {before:?}", p.display());
+            chained += t;
+            if t > slowest.0 {
+                slowest = (t, format!("{} ({} {leader})", p.display(), h.player));
             }
-            let h = read_header_file(&p).unwrap();
-            let t = Instant::now();
-            let (leader, at) = read_leader_ideology(&p, &h.player, &h.ideology, 0)
-                .unwrap_or_else(|| panic!("{}: no leader for {} {}", p.display(), h.player, h.ideology));
-            let cold = t.elapsed();
-            // Again as the app does it, starting near where the country was last time.
-            let t = Instant::now();
-            assert_eq!(read_leader_ideology(&p, &h.player, &h.ideology, at).unwrap().0, leader);
-            let warm = t.elapsed();
-            total += cold;
-            warm_total += warm;
-            if cold > slowest.0 {
-                slowest = (cold, format!("{} ({} {leader}, with hint {warm:?})", p.display(), h.player));
-            }
-            n += 1;
         }
+        let n = saves.len() as u32;
         println!(
-            "{n} saves, average {:?} from the top, {:?} with hint; slowest {:?} {}",
-            total / n,
-            warm_total / n,
+            "{n} saves; average from the top {:?}, same spot {:?}, carried from the previous save {:?}; slowest carried {:?} {}",
+            top / n,
+            again / n,
+            chained / n,
             slowest.0,
             slowest.1
         );

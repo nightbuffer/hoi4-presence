@@ -11,6 +11,8 @@ pub struct Config {
     pub show_date: bool,
     pub show_flag: bool,
     pub show_difficulty: bool,
+    /// The leader's ideology (Nazism) instead of the party's (Fascism).
+    pub show_sub_ideology: bool,
 }
 
 impl Default for Config {
@@ -22,6 +24,7 @@ impl Default for Config {
             show_date: true,
             show_flag: true,
             show_difficulty: true,
+            show_sub_ideology: true,
         }
     }
 }
@@ -52,6 +55,7 @@ impl Config {
                 "show_date" => c.show_date = v,
                 "show_flag" => c.show_flag = v,
                 "show_difficulty" => c.show_difficulty = v,
+                "show_sub_ideology" => c.show_sub_ideology = v,
                 _ => {}
             }
         }
@@ -61,13 +65,14 @@ impl Config {
     fn render(&self) -> String {
         format!(
             "first_run_done = {}\nshow_country = {}\nshow_ideology = {}\nshow_date = {}\nshow_flag = {}\n\
-             show_difficulty = {}\n",
+             show_difficulty = {}\nshow_sub_ideology = {}\n",
             self.first_run_done,
             self.show_country,
             self.show_ideology,
             self.show_date,
             self.show_flag,
-            self.show_difficulty
+            self.show_difficulty,
+            self.show_sub_ideology
         )
     }
 

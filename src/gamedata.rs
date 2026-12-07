@@ -91,9 +91,7 @@ impl GameData {
         keys.push(format!("{party}_noun"));
         keys.push(party.to_string());
         let found = self.localise(&keys);
-        keys.iter()
-            .find_map(|k| found.get(k).filter(|v| !v.is_empty()).cloned())
-            .unwrap_or_else(|| capitalise(party))
+        keys.iter().find_map(|k| found.get(k).filter(|v| !v.is_empty()).cloned()).unwrap_or_else(|| capitalise(party))
     }
 }
 
@@ -268,7 +266,11 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("hoi4p-loc-{}", std::process::id()));
         let loc = dir.join("localisation").join("english");
         fs::create_dir_all(loc.join("replace")).unwrap();
-        fs::write(loc.join("a_l_english.yml"), "\u{feff}l_english:\n GER:0 \"Germany\"\n nazism:0 \"Nazism\"\n empty:0 \"\"\n").unwrap();
+        fs::write(
+            loc.join("a_l_english.yml"),
+            "\u{feff}l_english:\n GER:0 \"Germany\"\n nazism:0 \"Nazism\"\n empty:0 \"\"\n",
+        )
+        .unwrap();
         fs::write(loc.join("replace").join("b_l_english.yml"), "l_english:\n GER:0 \"Reich\"\n").unwrap();
         let data = GameData { roots: vec![dir.clone()], language: "english".into(), cache: RefCell::default() };
         assert_eq!(data.country_name("GER", None, "fascism").as_deref(), Some("Reich"));
