@@ -56,6 +56,7 @@ const ID_IDEOLOGY: usize = 3;
 const ID_DATE: usize = 4;
 const ID_START: usize = 5;
 const ID_EXIT: usize = 6;
+const ID_DIFFICULTY: usize = 7;
 
 /// What the window procedure saw, handled by the loop afterwards. Keeping the
 /// procedure this simple means no state is borrowed while a menu's own
@@ -229,6 +230,7 @@ impl App {
             Item { id: ID_FLAG, label: "Show flag", checked: c.show_flag, enabled: c.show_country },
             Item { id: ID_IDEOLOGY, label: "Show ideology", checked: c.show_ideology, enabled: true },
             Item { id: ID_DATE, label: "Show date", checked: c.show_date, enabled: true },
+            Item { id: ID_DIFFICULTY, label: "Show difficulty", checked: c.show_difficulty, enabled: true },
         ];
         let app = [
             Item { id: ID_START, label: "Start with Windows", checked: autostart::is_enabled(), enabled: true },
@@ -242,6 +244,7 @@ impl App {
                 ID_FLAG => c.show_flag = !c.show_flag,
                 ID_IDEOLOGY => c.show_ideology = !c.show_ideology,
                 ID_DATE => c.show_date = !c.show_date,
+                ID_DIFFICULTY => c.show_difficulty = !c.show_difficulty,
                 _ => {}
             }),
             None => {}

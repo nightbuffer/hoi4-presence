@@ -162,12 +162,20 @@ impl RealEnv<'_> {
             let month = data.and_then(|g| g.month_name(d.month)).unwrap_or_else(|| d.month_name().to_string());
             format!("{month} {}", d.year)
         });
+        let difficulty = h
+            .difficulty
+            .as_deref()
+            .map(|k| data.and_then(|g| g.difficulty_name(k)).unwrap_or_else(|| english_difficulty(k).to_string()));
+        let ironman = h.ironman.then(|| data.and_then(|g| g.ironman_name()).unwrap_or_else(|| "Ironman".into()));
         Campaign {
             tag: h.player.clone(),
             country: country.unwrap_or_else(|| h.player.clone()),
             ideology,
             date,
+            difficulty,
+            ironman,
             flag_url: flags::flag_url(&h.player, cosmetic, &h.ideology),
+            ideology_icon: flags::ideology_icon(&h.ideology),
         }
     }
 
@@ -183,6 +191,18 @@ impl RealEnv<'_> {
         (same_file && gap < Duration::from_secs(30))
             .then(|| strip_date(v.get("title").and_then(Json::as_str).unwrap_or_default()))
             .filter(|t| !t.is_empty())
+    }
+}
+
+/// For when the game's own files can't be read.
+fn english_difficulty(key: &str) -> &str {
+    match key {
+        "very_easy" => "Civilian",
+        "easy" => "Recruit",
+        "normal" => "Regular",
+        "hard" => "Veteran",
+        "very_hard" => "Elite",
+        other => other,
     }
 }
 

@@ -92,28 +92,48 @@ impl GameData {
     }
 }
 
+/// Fixed words the card uses: the months (keyed by their English names),
+/// the difficulty names and "Ironman". Looked up together so the localisation
+/// files are read once for all of them.
+const FIXED_KEYS: [&str; 18] = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+    "FE_DIFFICULTY_VERY_EASY",
+    "FE_DIFFICULTY_EASY",
+    "FE_DIFFICULTY_NORMAL",
+    "FE_DIFFICULTY_HARD",
+    "FE_DIFFICULTY_VERY_HARD",
+    "MENU_BAR_IRONMAN_PLAIN",
+];
+
 impl GameData {
-    /// The month as the game writes it in its own language; the keys are the
-    /// English month names.
+    fn fixed(&self, key: &str) -> Option<String> {
+        let all: Vec<String> = FIXED_KEYS.iter().map(|k| k.to_string()).collect();
+        self.localise(&all).remove(key)
+    }
+
+    /// The month as the game writes it in its own language.
     pub fn month_name(&self, month: u8) -> Option<String> {
-        const KEYS: [&str; 12] = [
-            "January",
-            "February",
-            "March",
-            "April",
-            "May",
-            "June",
-            "July",
-            "August",
-            "September",
-            "October",
-            "November",
-            "December",
-        ];
-        let key = KEYS.get(usize::from(month).checked_sub(1)?)?;
-        // All twelve in one pass, so a long campaign never scans again.
-        let all: Vec<String> = KEYS.iter().map(|k| k.to_string()).collect();
-        self.localise(&all).remove(*key)
+        self.fixed(FIXED_KEYS[..12].get(usize::from(month).checked_sub(1)?)?)
+    }
+
+    /// `very_hard` -> `Elite`, as the game's menu calls it.
+    pub fn difficulty_name(&self, difficulty: &str) -> Option<String> {
+        self.fixed(&format!("FE_DIFFICULTY_{}", difficulty.to_ascii_uppercase()))
+    }
+
+    pub fn ironman_name(&self) -> Option<String> {
+        self.fixed("MENU_BAR_IRONMAN_PLAIN")
     }
 }
 
@@ -265,6 +285,9 @@ mod tests {
             Some("Greater Germanic Reich")
         );
         assert_eq!(data.ideology_name("fascism"), "Fascism");
+        assert_eq!(data.difficulty_name("very_hard").as_deref(), Some("Elite"));
+        assert_eq!(data.ironman_name().as_deref(), Some("Ironman"));
+        assert_eq!(data.month_name(3).as_deref(), Some("March"));
     }
 
     /// Worst case: a key no file has, so every file is read. Uses the active mods.

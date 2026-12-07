@@ -23,6 +23,7 @@ pub const ID_IDEOLOGY: i32 = 5;
 pub const ID_DATE: i32 = 6;
 pub const ID_START: i32 = 8;
 pub const ID_QUIT: i32 = 9;
+pub const ID_DIFFICULTY: i32 = 10;
 
 /// What the menu shows; the app fills this in before each change.
 pub struct MenuState {
@@ -31,6 +32,7 @@ pub struct MenuState {
     pub show_flag: bool,
     pub show_ideology: bool,
     pub show_date: bool,
+    pub show_difficulty: bool,
     pub start_on_login: bool,
 }
 
@@ -278,6 +280,7 @@ fn items(s: &MenuState) -> Vec<(i32, Value)> {
         (ID_FLAG, check("Show flag", s.show_flag, s.show_country)),
         (ID_IDEOLOGY, check("Show ideology", s.show_ideology, true)),
         (ID_DATE, check("Show date", s.show_date, true)),
+        (ID_DIFFICULTY, check("Show difficulty", s.show_difficulty, true)),
         (7, separator()),
         (ID_START, check("Start on login", s.start_on_login, true)),
         (ID_QUIT, Value::dict(vec![("label", Value::str("Quit")), ("icon-name", Value::str("application-exit"))])),
@@ -363,10 +366,11 @@ mod tests {
             show_flag: true,
             show_ideology: true,
             show_date: true,
+            show_difficulty: true,
             start_on_login: false,
         };
         let it = items(&s);
-        assert_eq!(it.len(), 9);
+        assert_eq!(it.len(), 10);
         let flag = &it.iter().find(|(id, _)| *id == ID_FLAG).unwrap().1;
         assert_eq!(
             lookup(flag, "enabled"),

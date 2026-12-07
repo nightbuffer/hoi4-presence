@@ -1,6 +1,6 @@
 # hoi4-presence
 
-Shows what you're doing in Hearts of Iron IV on your Discord profile: country, flag, ideology and date. No mod, so checksum and achievements aren't affected.
+Shows what you're doing in Hearts of Iron IV on your Discord profile: country, flag, ideology, date and difficulty, with an ironman badge on ironman saves. No mod, so checksum and achievements aren't affected.
 
 ![Discord card while playing](.github/card.png)
 
@@ -53,9 +53,9 @@ Needs Rust 1.92 or newer.
 
 The tests replay recorded sessions of the real game (vanilla with mods, multiplayer, The New Order), so HOI4 doesn't need to be installed.
 
-Flags are converted from the game files with:
+Flags and the small icons are converted from the game files with:
 
-    cargo run --release -p export-flags -- "<game folder>" docs/flags/vanilla
+    cargo run --release -p export-flags -- "<game folder>" docs
 
 Not made by or affiliated with Paradox Interactive.
 

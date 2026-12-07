@@ -10,11 +10,19 @@ pub struct Config {
     pub show_ideology: bool,
     pub show_date: bool,
     pub show_flag: bool,
+    pub show_difficulty: bool,
 }
 
 impl Default for Config {
     fn default() -> Self {
-        Config { first_run_done: false, show_country: true, show_ideology: true, show_date: true, show_flag: true }
+        Config {
+            first_run_done: false,
+            show_country: true,
+            show_ideology: true,
+            show_date: true,
+            show_flag: true,
+            show_difficulty: true,
+        }
     }
 }
 
@@ -43,6 +51,7 @@ impl Config {
                 "show_ideology" => c.show_ideology = v,
                 "show_date" => c.show_date = v,
                 "show_flag" => c.show_flag = v,
+                "show_difficulty" => c.show_difficulty = v,
                 _ => {}
             }
         }
@@ -51,8 +60,14 @@ impl Config {
 
     fn render(&self) -> String {
         format!(
-            "first_run_done = {}\nshow_country = {}\nshow_ideology = {}\nshow_date = {}\nshow_flag = {}\n",
-            self.first_run_done, self.show_country, self.show_ideology, self.show_date, self.show_flag
+            "first_run_done = {}\nshow_country = {}\nshow_ideology = {}\nshow_date = {}\nshow_flag = {}\n\
+             show_difficulty = {}\n",
+            self.first_run_done,
+            self.show_country,
+            self.show_ideology,
+            self.show_date,
+            self.show_flag,
+            self.show_difficulty
         )
     }
 

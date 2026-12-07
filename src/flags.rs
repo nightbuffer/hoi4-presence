@@ -1,8 +1,21 @@
-//! Flag images. Discord only shows images from a public web address, so the
-//! game's flags are converted to PNG once and served from this repository's
-//! GitHub Pages site.
+//! Flag and badge images. Discord only shows images from a public web
+//! address, so the game's flags and icons are converted to PNG once and served
+//! from this repository's GitHub Pages site.
 
+const SITE: &str = "https://nightbuffer.github.io/hoi4-presence/";
 const BASE_URL: &str = "https://nightbuffer.github.io/hoi4-presence/flags/vanilla/";
+
+/// Ideologies with a hosted icon, written by `tools/export-flags`. Mods with
+/// ideologies of their own get no badge rather than a question mark.
+const IDEOLOGY_ICONS: [&str; 5] = ["fascism", "democratic", "communism", "neutrality", "anarchism"];
+
+pub fn ideology_icon(ideology: &str) -> Option<String> {
+    IDEOLOGY_ICONS.contains(&ideology).then(|| format!("{SITE}icons/{ideology}.png"))
+}
+
+pub fn ironman_icon() -> String {
+    format!("{SITE}icons/ironman.png")
+}
 
 /// Names of every hosted flag, sorted, one per line. Written by `tools/export-flags`.
 const INDEX: &str = include_str!("../docs/flags/vanilla/index.txt");
@@ -34,6 +47,16 @@ mod tests {
         let url = flag_url("GER", Some("NO_SUCH_COSMETIC"), "fascism").unwrap();
         assert!(url.ends_with("/GER_fascism.png"), "{url}");
         assert_eq!(flag_url("ZZZ", None, "fascism"), None);
+    }
+
+    #[test]
+    fn icons_exist_for_every_name_the_app_uses() {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("docs/icons");
+        for name in IDEOLOGY_ICONS.iter().chain(&["ironman"]) {
+            assert!(dir.join(format!("{name}.png")).is_file(), "{name}");
+        }
+        assert_eq!(ideology_icon("social_conservative"), None);
+        assert!(BASE_URL.starts_with(SITE));
     }
 
     #[test]

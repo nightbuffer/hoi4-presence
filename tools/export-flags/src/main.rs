@@ -1,23 +1,64 @@
 //! Converts every flag in the base game and its DLC archives to PNG and writes
-//! the sorted `index.txt` the app embeds. Run from the repository root:
+//! the sorted `index.txt` the app embeds, then the ideology and ironman icons
+//! shown in the corner of a flag. Run from the repository root:
 //!
-//!     cargo run --release -p export-flags -- "<game folder>" docs/flags/vanilla
+//!     cargo run --release -p export-flags -- "<game folder>" docs
 
 use std::path::Path;
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let (Some(game), Some(out)) = (args.first(), args.get(1)) else {
-        eprintln!("usage: export-flags <game folder> <output folder>");
+        eprintln!("usage: export-flags <game folder> <docs folder>");
         std::process::exit(2);
     };
-    match export(Path::new(game), Path::new(out)) {
-        Ok(n) => println!("exported {n} flags"),
+    let (game, out) = (Path::new(game), Path::new(out));
+    let result =
+        export(game, &out.join("flags/vanilla")).and_then(|n| Ok((n, export_icons(game, &out.join("icons"))?)));
+    match result {
+        Ok((flags, icons)) => println!("exported {flags} flags and {icons} icons"),
         Err(e) => {
             eprintln!("{e}");
             std::process::exit(1);
         }
     }
+}
+
+/// Saved name, then the texture in the game folder. The app knows these names.
+const ICONS: [(&str, &str); 6] = [
+    ("fascism", "gfx/interface/ideologies/fascism_group.dds"),
+    ("democratic", "gfx/interface/ideologies/democratic_group.dds"),
+    ("communism", "gfx/interface/ideologies/communism_group.dds"),
+    ("neutrality", "gfx/interface/ideologies/neutrality_group.dds"),
+    ("anarchism", "gfx/interface/ideologies/anarchism.dds"),
+    ("ironman", "gfx/interface/ironman_icon.dds"),
+];
+
+fn export_icons(game_dir: &Path, out_dir: &Path) -> Result<usize, String> {
+    std::fs::create_dir_all(out_dir).map_err(|e| e.to_string())?;
+    for (name, file) in ICONS {
+        let bytes = std::fs::read(game_dir.join(file)).map_err(|e| format!("{file}: {e}"))?;
+        let img = decode_dds(&bytes).ok_or_else(|| format!("{file}: not an uncompressed 32-bit DDS"))?;
+        // Discord crops the corner image to a circle, so it goes on a square canvas.
+        let side = img.width().max(img.height());
+        let mut square = image::RgbaImage::new(side, side);
+        let (x, y) = ((side - img.width()) / 2, (side - img.height()) / 2);
+        image::imageops::overlay(&mut square, &img, x.into(), y.into());
+        square.save(out_dir.join(format!("{name}.png"))).map_err(|e| e.to_string())?;
+    }
+    Ok(ICONS.len())
+}
+
+/// The game's interface icons are plain 32-bit BGRA DDS files, top row first.
+fn decode_dds(b: &[u8]) -> Option<image::RgbaImage> {
+    let u32_at = |i: usize| Some(u32::from_le_bytes(b.get(i..i + 4)?.try_into().ok()?));
+    if b.get(..4)? != b"DDS " || u32_at(88)? != 32 || u32_at(92)? != 0x00ff_0000 || u32_at(104)? != 0xff00_0000 {
+        return None;
+    }
+    let (h, w) = (u32_at(12)?, u32_at(16)?);
+    let pixels = b.get(128..128 + (w * h * 4) as usize)?;
+    let rgba = pixels.as_chunks::<4>().0.iter().flat_map(|&[b, g, r, a]| [r, g, b, a]).collect();
+    image::RgbaImage::from_raw(w, h, rgba)
 }
 
 fn export(game_dir: &Path, out_dir: &Path) -> Result<usize, String> {
