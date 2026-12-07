@@ -18,7 +18,6 @@
 //! - settings, and a lobby or country selection turning into a running game,
 //!   touch no files, so they can't be seen
 
-use crate::save::GameDate;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant, SystemTime};
 
@@ -63,7 +62,8 @@ pub struct Campaign {
     pub tag: String,
     pub country: String,
     pub ideology: String,
-    pub date: Option<GameDate>,
+    /// In the game's language, e.g. `January 1936`.
+    pub date: Option<String>,
     pub flag_url: Option<String>,
 }
 

@@ -1,0 +1,11 @@
+[package]
+name = "export-flags"
+version = "0.0.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+description = "Converts HOI4's TGA flags into the PNGs served from docs/flags"
+
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["png", "tga"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }

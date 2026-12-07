@@ -92,6 +92,31 @@ impl GameData {
     }
 }
 
+impl GameData {
+    /// The month as the game writes it in its own language; the keys are the
+    /// English month names.
+    pub fn month_name(&self, month: u8) -> Option<String> {
+        const KEYS: [&str; 12] = [
+            "January",
+            "February",
+            "March",
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September",
+            "October",
+            "November",
+            "December",
+        ];
+        let key = KEYS.get(usize::from(month).checked_sub(1)?)?;
+        // All twelve in one pass, so a long campaign never scans again.
+        let all: Vec<String> = KEYS.iter().map(|k| k.to_string()).collect();
+        self.localise(&all).remove(*key)
+    }
+}
+
 /// The key of a localisation line, without allocating: `  GER:0 "x"` -> `GER`.
 fn loc_key(line: &str) -> Option<&str> {
     let line = line.trim_start_matches('\u{feff}').trim_start();
@@ -170,9 +195,9 @@ fn language(user_dir: &Path) -> String {
 /// `mod/ugc_123.mod` entries from dlc_load.json, in load order.
 fn active_mod_descriptors(user_dir: &Path) -> Vec<String> {
     let Ok(s) = fs::read_to_string(user_dir.join("dlc_load.json")) else { return vec![] };
-    let Ok(v) = serde_json::from_str::<serde_json::Value>(&s) else { return vec![] };
-    v["enabled_mods"]
-        .as_array()
+    let Some(v) = crate::json::Json::parse(&s) else { return vec![] };
+    v.get("enabled_mods")
+        .and_then(|m| m.as_array())
         .map(|a| a.iter().filter_map(|x| x.as_str().map(String::from)).collect())
         .unwrap_or_default()
 }

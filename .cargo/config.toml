@@ -1,0 +1,4 @@
+# The C runtime is linked into the executable, so it runs on a Windows
+# install without the Visual C++ Redistributable (VCRUNTIME140.dll).
+[target.'cfg(all(windows, target_env = "msvc"))']
+rustflags = ["-C", "target-feature=+crt-static"]
