@@ -2,7 +2,7 @@
 
 Shows what you're doing in Hearts of Iron IV on your Discord profile: country, flag, ideology, date and difficulty, with an ironman badge on ironman saves. No mod, so checksum and achievements aren't affected.
 
-![Discord card while playing](.github/card.png)
+<img src=".github/card.png" width="285" alt="Discord card while playing">
 
 It's a single file under 1 MB with nothing to install alongside it. While the game is closed it sits at about 150 KB of RAM and 0% CPU until HOI4 starts.
 
