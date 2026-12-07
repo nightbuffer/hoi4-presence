@@ -2,9 +2,7 @@
 
 Shows what you're doing in Hearts of Iron IV on your Discord profile: country, flag, ideology and date. No mod, so checksum and achievements aren't affected.
 
-    Hearts of Iron IV
-    Greater Germanic Reich
-    Fascism · March 1941
+![Discord card while playing](.github/card.png)
 
 In menus it shows "In the main menu", "Starting a new campaign" or the loading percentage. Each line can be turned off.
 
