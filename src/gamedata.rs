@@ -84,11 +84,16 @@ impl GameData {
         keys.iter().find_map(|k| found.get(k).cloned())
     }
 
-    /// e.g. `fascism` -> `Fascism`.
-    pub fn ideology_name(&self, ideology: &str) -> String {
-        let keys = vec![format!("{ideology}_noun"), ideology.to_string()];
+    /// The leader's ideology if it has a name (`nazism` -> `Nazism`),
+    /// otherwise the party's (`fascism` -> `Fascism`).
+    pub fn ideology_name(&self, party: &str, leader: Option<&str>) -> String {
+        let mut keys: Vec<String> = leader.into_iter().map(str::to_string).collect();
+        keys.push(format!("{party}_noun"));
+        keys.push(party.to_string());
         let found = self.localise(&keys);
-        keys.iter().find_map(|k| found.get(k).cloned()).unwrap_or_else(|| capitalise(ideology))
+        keys.iter()
+            .find_map(|k| found.get(k).filter(|v| !v.is_empty()).cloned())
+            .unwrap_or_else(|| capitalise(party))
     }
 }
 
@@ -263,11 +268,14 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("hoi4p-loc-{}", std::process::id()));
         let loc = dir.join("localisation").join("english");
         fs::create_dir_all(loc.join("replace")).unwrap();
-        fs::write(loc.join("a_l_english.yml"), "\u{feff}l_english:\n GER:0 \"Germany\"\n").unwrap();
+        fs::write(loc.join("a_l_english.yml"), "\u{feff}l_english:\n GER:0 \"Germany\"\n nazism:0 \"Nazism\"\n empty:0 \"\"\n").unwrap();
         fs::write(loc.join("replace").join("b_l_english.yml"), "l_english:\n GER:0 \"Reich\"\n").unwrap();
         let data = GameData { roots: vec![dir.clone()], language: "english".into(), cache: RefCell::default() };
         assert_eq!(data.country_name("GER", None, "fascism").as_deref(), Some("Reich"));
-        assert_eq!(data.ideology_name("fascism"), "Fascism");
+        assert_eq!(data.ideology_name("fascism", None), "Fascism");
+        assert_eq!(data.ideology_name("fascism", Some("nazism")), "Nazism");
+        assert_eq!(data.ideology_name("fascism", Some("no_such_key")), "Fascism");
+        assert_eq!(data.ideology_name("fascism", Some("empty")), "Fascism");
         // Files gone: answers now come from the cache only.
         fs::remove_dir_all(&dir).unwrap();
         assert_eq!(data.country_name("GER", None, "fascism").as_deref(), Some("Reich"));
@@ -284,7 +292,10 @@ mod tests {
             data.country_name("GER", Some("GER_greater_german_reich"), "fascism").as_deref(),
             Some("Greater Germanic Reich")
         );
-        assert_eq!(data.ideology_name("fascism"), "Fascism");
+        assert_eq!(data.ideology_name("fascism", None), "Fascism");
+        // "Nazism" in vanilla; active mods may rename it.
+        assert_ne!(data.ideology_name("fascism", Some("nazism")), "Fascism");
+        assert_eq!(data.ideology_name("fascism", Some("no_such_key")), "Fascism");
         assert_eq!(data.difficulty_name("very_hard").as_deref(), Some("Elite"));
         assert_eq!(data.ironman_name().as_deref(), Some("Ironman"));
         assert_eq!(data.month_name(3).as_deref(), Some("March"));

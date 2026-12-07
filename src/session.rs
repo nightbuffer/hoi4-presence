@@ -11,7 +11,7 @@ use crate::os::{Files, Game, GamePaths};
 use crate::save::{self, SaveHeader};
 use crate::tracker::{Campaign, Env, Tracker};
 use crate::{Shared, paths, view};
-use std::cell::OnceCell;
+use std::cell::{Cell, OnceCell};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
@@ -49,6 +49,8 @@ struct Session {
     tracker: Tracker,
     /// Loaded when a save first needs a name; overhauls ship a lot of text.
     data: OnceCell<GameData>,
+    /// Where the player's country started in the last save read.
+    country_at: Cell<u64>,
 }
 
 impl Session {
@@ -58,9 +60,10 @@ impl Session {
         let fresh = first.total < FRESH_HANDLES;
         crate::log!("{} handles open, {}", first.total, if fresh { "starting up" } else { "already running" });
         let data = OnceCell::new();
-        let env = RealEnv { game: &game, files: &files, data: &data, user_dir: None };
+        let country_at = Cell::new(0);
+        let env = RealEnv { game: &game, files: &files, data: &data, country_at: &country_at, user_dir: None };
         let tracker = Tracker::new(Instant::now(), fresh, paths::user_dir(), &first.opened, &env);
-        Some(Session { game, files, tracker, data })
+        Some(Session { game, files, tracker, data, country_at })
     }
 
     fn step(&mut self) {
@@ -69,6 +72,7 @@ impl Session {
             game: &self.game,
             files: &self.files,
             data: &self.data,
+            country_at: &self.country_at,
             user_dir: self.tracker.user_dir().map(Path::to_path_buf),
         };
         self.tracker.step(Instant::now(), &diff.opened, &diff.closed, &env);
@@ -79,6 +83,7 @@ struct RealEnv<'a> {
     game: &'a Game,
     files: &'a Files,
     data: &'a OnceCell<GameData>,
+    country_at: &'a Cell<u64>,
     user_dir: Option<PathBuf>,
 }
 
@@ -154,8 +159,12 @@ impl RealEnv<'_> {
         let from_title = self.continue_title(file);
         let data = self.data();
         let country = from_title.or_else(|| data?.country_name(&h.player, cosmetic, &h.ideology));
+        let leader = save::read_leader_ideology(file, &h.player, &h.ideology, self.country_at.get()).map(|(l, at)| {
+            self.country_at.set(at);
+            l
+        });
         let ideology = match data {
-            Some(d) => d.ideology_name(&h.ideology),
+            Some(d) => d.ideology_name(&h.ideology, leader.as_deref()),
             None => h.ideology.clone(),
         };
         let date = h.date.map(|d| {

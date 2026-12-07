@@ -1,12 +1,12 @@
 //! Reads the small header at the start of a HOI4 save.
 //!
-//! The header holds everything the presence needs (player tag, ruling
-//! ideology, date, difficulty, ironman, cosmetic tag), so the rest of a
-//! 40-70 MB save is never read.
-//! Binary (`HOI4bin`, the default) and text (`HOI4txt`) saves are handled.
+//! The header holds the player tag, ruling party, date, difficulty, ironman
+//! and cosmetic tag. Binary (`HOI4bin`, the default) and text (`HOI4txt`)
+//! saves are handled. The leader's ideology is further in; see
+//! [`read_leader_ideology`].
 
 use std::fs::File;
-use std::io::Read;
+use std::io::{Read, Seek, SeekFrom};
 use std::path::Path;
 
 /// How many bytes of a save are read. The header is well inside this.
@@ -178,9 +178,9 @@ impl<'a> Reader<'a> {
         let v = match tok {
             T_I32 => Some(Value::Int(i32::from_le_bytes(self.bytes(4)?.try_into().ok()?) as i64)),
             T_U32 => Some(Value::Int(u32::from_le_bytes(self.bytes(4)?.try_into().ok()?) as i64)),
-            T_F32 => self.bytes(4).map(|_| Value::Other),
             T_BOOL => Some(Value::Int(self.bytes(1)?[0] as i64)),
-            T_F64 | T_U64 | T_I64 => self.bytes(8).map(|_| Value::Other),
+            // HOI4 writes 0x000d with 8 bytes, not 4.
+            T_F32 | T_F64 | T_U64 | T_I64 => self.bytes(8).map(|_| Value::Other),
             T_QUOTED | T_UNQUOTED => {
                 let len = self.u16()? as usize;
                 Some(Value::Str(self.bytes(len)?))
@@ -295,6 +295,157 @@ fn parse_text(buf: &[u8]) -> Result<SaveHeader, SaveError> {
     Ok(h)
 }
 
+// ------------------------------------------------------------ leader
+
+// The ruling party's sub-ideology (`social_democracy` rather than
+// `democratic`) is not in the header. It sits in the player's country, in
+// `politics = { parties = { <party> = { country_leader = { { ideology = ...`.
+// Countries are far into the file (up to 95% of it in a big modded save), so
+// the file is streamed in small chunks and searched for two byte patterns
+// instead of being parsed: the player's country, then its politics block.
+
+/// `TAG = { <first field of a country> =`, minus the leading string token.
+const COUNTRY: [u8; 8] = [0x01, 0x00, 0x03, 0x00, 0xb0, 0x30, 0x01, 0x00];
+/// `politics = { parties = {`
+const POLITICS: [u8; 12] = [0xfa, 0x2f, 0x01, 0x00, 0x03, 0x00, 0xf8, 0x2f, 0x01, 0x00, 0x03, 0x00];
+const F_LEADERS: u16 = 0x3035;
+const CHUNK: usize = 64 * 1024;
+
+/// The tag of a country block starting at `w`, if one does.
+fn country_at(w: &[u8]) -> Option<&[u8]> {
+    match w {
+        [0x0f | 0x17, 0x00, 0x03, 0x00, tag @ ..] if tag.len() >= 11 && tag[3..11] == COUNTRY => Some(&tag[..3]),
+        _ => None,
+    }
+}
+
+/// The current leader's ideology for `party` in `tag`'s politics, e.g.
+/// `nazism`, and where the country starts. Pass that offset back as `hint`
+/// next time: the country moves little between saves, so the search starts
+/// just before it instead of at the top of the file.
+pub fn read_leader_ideology(path: &Path, tag: &str, party: &str, hint: u64) -> Option<(String, u64)> {
+    let mut file = File::open(path).ok()?;
+    let mut head = [0u8; 7];
+    file.read_exact(&mut head).ok()?;
+    if &head != b"HOI4bin" || tag.len() != 3 {
+        return None;
+    }
+    let from = hint.saturating_sub(hint / 8 + 1024 * 1024);
+    let (country, politics) = match find_politics(&mut file, tag.as_bytes(), from) {
+        Some(found) => found,
+        None if from > 0 => find_politics(&mut file, tag.as_bytes(), 0)?,
+        None => return None,
+    };
+    file.seek(SeekFrom::Start(politics)).ok()?;
+    let mut buf = Vec::with_capacity(CHUNK);
+    file.take(CHUNK as u64).read_to_end(&mut buf).ok()?;
+    Some((leader_in_politics(&buf, party.as_bytes())?, country))
+}
+
+/// Streams the file from `from` and returns where the country `tag` starts
+/// and where its politics block starts. `None` if another country starts
+/// first or the file ends.
+fn find_politics(file: &mut File, tag: &[u8], from: u64) -> Option<(u64, u64)> {
+    const KEEP: usize = 15; // longest pattern, so matches across chunks aren't missed
+    file.seek(SeekFrom::Start(from)).ok()?;
+    let mut buf = vec![0u8; CHUNK + KEEP];
+    let mut len = 0;
+    let mut base = from; // file offset of buf[0]
+    let mut country = None;
+    loop {
+        let n = file.read(&mut buf[len..]).ok()?;
+        let eof = n == 0;
+        len += n;
+        // Only start a match where the whole pattern is in the buffer, unless the file ended.
+        let end = if eof { len } else { len.saturating_sub(KEEP) };
+        for i in 0..end {
+            let w = &buf[i..len];
+            match w[0] {
+                0x0f | 0x17 => {
+                    if let Some(t) = country_at(w) {
+                        if country.is_some() {
+                            return None;
+                        }
+                        if t == tag {
+                            country = Some(base + i as u64);
+                        }
+                    }
+                }
+                0xfa if country.is_some() && w.starts_with(&POLITICS) => {
+                    return Some((country?, base + i as u64));
+                }
+                _ => {}
+            }
+        }
+        if eof {
+            return None;
+        }
+        buf.copy_within(end..len, 0);
+        base += end as u64;
+        len -= end;
+    }
+}
+
+/// `buf` starts with [`POLITICS`]. Finds
+/// `<party> = { ... country_leader = { { ideology = X` and returns X.
+fn leader_in_politics(buf: &[u8], party: &[u8]) -> Option<String> {
+    #[derive(Clone, Copy, PartialEq)]
+    enum Key<'a> {
+        Tok(u16),
+        Str(&'a [u8]),
+        None,
+    }
+    let mut r = Reader { buf, pos: POLITICS.len() };
+    let mut path: Vec<Key> = Vec::new(); // inside `parties`
+    let mut key = Key::None;
+    let mut after_equals = false;
+    while let Some(tok) = r.u16() {
+        match tok {
+            T_EQUALS => {
+                after_equals = true;
+                continue;
+            }
+            T_OPEN => {
+                path.push(if after_equals { key } else { Key::None });
+                key = Key::None;
+            }
+            T_CLOSE => {
+                // Closing `parties` means the party has no leader.
+                path.pop()?;
+                key = Key::None;
+            }
+            _ => {
+                let v = match r.scalar(tok) {
+                    Some(v) => v?,
+                    None => {
+                        if !after_equals {
+                            key = Key::Tok(tok);
+                        }
+                        Value::Other
+                    }
+                };
+                if after_equals {
+                    let leader = matches!(
+                        path.as_slice(),
+                        [Key::Str(p), Key::Tok(F_LEADERS), Key::None] if *p == party
+                    );
+                    if leader
+                        && key == Key::Tok(F_IDEOLOGY)
+                        && let Value::Str(s) = v
+                    {
+                        return Some(String::from_utf8_lossy(s).into_owned()).filter(|s| !s.is_empty());
+                    }
+                    key = Key::None;
+                } else if let Value::Str(s) = v {
+                    key = Key::Str(s);
+                }
+            }
+        }
+        after_equals = false;
+    }
+    None
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -363,6 +514,124 @@ mod tests {
         assert_eq!(h.date.unwrap().month, 3);
         assert_eq!(h.difficulty.as_deref(), Some("very_hard"));
         assert!(h.ironman);
+    }
+
+    /// Writes a binary token stream: `#hex` ids, `=`, `{`, `}` and strings.
+    fn binary(parts: &[&str]) -> Vec<u8> {
+        let mut out = Vec::new();
+        for p in parts {
+            let tok = match *p {
+                "=" => Some(T_EQUALS),
+                "{" => Some(T_OPEN),
+                "}" => Some(T_CLOSE),
+                _ => p.strip_prefix('#').map(|h| u16::from_str_radix(h, 16).unwrap()),
+            };
+            match tok {
+                Some(t) => out.extend(t.to_le_bytes()),
+                None => {
+                    out.extend(T_UNQUOTED.to_le_bytes());
+                    out.extend((p.len() as u16).to_le_bytes());
+                    out.extend(p.as_bytes());
+                }
+            }
+        }
+        out
+    }
+
+    #[test]
+    fn leader_of_the_ruling_party() {
+        let mut buf = POLITICS.to_vec();
+        buf.extend(binary(&[
+            "democratic", "=", "{", "#3035", "=", "{", "{", "#2e3e", "=", "conservatism", "}", "}", "}",
+            "fascism", "=", "{", "#2c8d", "=", "{", "#2e3e", "=", "decoy", "}",
+            "#3035", "=", "{", "{", "#4c16", "=", "{", "#2e3e", "=", "decoy", "}", "#2e3e", "=", "nazism", "}",
+            "{", "#2e3e", "=", "second", "}", "}", "}",
+            "neutrality", "=", "{", "}", "}", "#3008", "=", "fascism", "}",
+        ]));
+        assert_eq!(leader_in_politics(&buf, b"fascism").as_deref(), Some("nazism"));
+        assert_eq!(leader_in_politics(&buf, b"democratic").as_deref(), Some("conservatism"));
+        assert_eq!(leader_in_politics(&buf, b"neutrality"), None);
+        assert_eq!(leader_in_politics(&buf, b"communism"), None);
+        assert_eq!(leader_in_politics(&buf[..buf.len() / 2], b"neutrality"), None);
+    }
+
+    #[test]
+    fn country_and_politics_found_across_chunks() {
+        let dir = std::env::temp_dir().join(format!("hoi4p-leader-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let country = |tag: &str| {
+            let mut c = binary(&[tag]);
+            c.extend(COUNTRY);
+            c.extend(T_I32.to_le_bytes());
+            c.extend(5i32.to_le_bytes());
+            c
+        };
+        let politics = |sub: &str| {
+            let mut p = POLITICS.to_vec();
+            p.extend(binary(&["fascism", "=", "{", "#3035", "=", "{", "{", "#2e3e", "=", sub, "}", "}", "}", "}"]));
+            p
+        };
+        let mut save = b"HOI4bin".to_vec();
+        save.extend(country("GER"));
+        save.extend(politics("nazism"));
+        // Pad so the next country and its politics straddle chunk boundaries.
+        save.resize(CHUNK * 3 - 9, 0);
+        save.extend(country("ITA"));
+        save.resize(CHUNK * 5 - 5, 0);
+        save.extend(politics("fascism_ideology"));
+        save.extend(country("JAP"));
+        let path = dir.join("a.hoi4");
+        std::fs::write(&path, &save).unwrap();
+
+        let (l, at) = read_leader_ideology(&path, "ITA", "fascism", 0).unwrap();
+        assert_eq!(l, "fascism_ideology");
+        assert_eq!(at, CHUNK as u64 * 3 - 9);
+        // From a hint past the country, and one right on it.
+        assert_eq!(read_leader_ideology(&path, "ITA", "fascism", 10_000_000_000).unwrap(), (l.clone(), at));
+        assert_eq!(read_leader_ideology(&path, "ITA", "fascism", at).unwrap(), (l, at));
+        assert_eq!(read_leader_ideology(&path, "GER", "fascism", 0).unwrap().0, "nazism");
+        // JAP has no politics before the file ends; SOV doesn't exist.
+        assert_eq!(read_leader_ideology(&path, "JAP", "fascism", 0), None);
+        assert_eq!(read_leader_ideology(&path, "SOV", "fascism", 0), None);
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    /// Every binary save in your own save folder: `cargo test -- --ignored --nocapture`.
+    #[test]
+    #[ignore]
+    fn leader_in_all_local_saves() {
+        use std::time::{Duration, Instant};
+        let dir = crate::paths::user_dir().unwrap().join("save games");
+        let (mut n, mut total, mut warm_total) = (0, Duration::ZERO, Duration::ZERO);
+        let mut slowest = (Duration::ZERO, String::new());
+        for e in std::fs::read_dir(dir).unwrap().flatten() {
+            let p = e.path();
+            if p.extension().is_none_or(|x| x != "hoi4") {
+                continue;
+            }
+            let h = read_header_file(&p).unwrap();
+            let t = Instant::now();
+            let (leader, at) = read_leader_ideology(&p, &h.player, &h.ideology, 0)
+                .unwrap_or_else(|| panic!("{}: no leader for {} {}", p.display(), h.player, h.ideology));
+            let cold = t.elapsed();
+            // Again as the app does it, starting near where the country was last time.
+            let t = Instant::now();
+            assert_eq!(read_leader_ideology(&p, &h.player, &h.ideology, at).unwrap().0, leader);
+            let warm = t.elapsed();
+            total += cold;
+            warm_total += warm;
+            if cold > slowest.0 {
+                slowest = (cold, format!("{} ({} {leader}, with hint {warm:?})", p.display(), h.player));
+            }
+            n += 1;
+        }
+        println!(
+            "{n} saves, average {:?} from the top, {:?} with hint; slowest {:?} {}",
+            total / n,
+            warm_total / n,
+            slowest.0,
+            slowest.1
+        );
     }
 
     /// Runs against every save in your own save folder: `cargo test -- --ignored`.

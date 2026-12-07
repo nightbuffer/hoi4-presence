@@ -26,7 +26,7 @@ So far only tested on Fedora, with a fake process standing in for the game.
 
 ## How it works
 
-It looks at which files the game has open, the same list Process Explorer or `ls /proc/<pid>/fd` show, and reads the start of your save file. It never touches the game itself. Because of that:
+It looks at which files the game has open, the same list Process Explorer or `ls /proc/<pid>/fd` show, and reads your save file: the header, then your country's politics for the leader's ideology (Nazism rather than Fascism). The save is read in 64 KB pieces, about 5 ms per autosave. It never touches the game itself. Because of that:
 
 - country and date update when the game saves, so with autosave off the date stays where you loaded
 - on a new campaign it doesn't know your country until the first save
