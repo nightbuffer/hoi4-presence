@@ -192,8 +192,17 @@ fn activity_json(c: &Card) -> String {
         parts.push(format!(r#""state":{}"#, field(s)));
     }
     if let Some(img) = &c.image {
-        let text = c.image_text.as_deref().map(|t| format!(r#","large_text":{}"#, field(t))).unwrap_or_default();
-        parts.push(format!(r#""assets":{{"large_image":{}{text}}}"#, quote(img)));
+        let mut assets = format!(r#""large_image":{}"#, quote(img));
+        if let Some(t) = &c.image_text {
+            assets += &format!(r#","large_text":{}"#, field(t));
+        }
+        if let Some(b) = &c.badge {
+            assets += &format!(r#","small_image":{}"#, quote(b));
+            if let Some(t) = &c.badge_text {
+                assets += &format!(r#","small_text":{}"#, field(t));
+            }
+        }
+        parts.push(format!(r#""assets":{{{assets}}}"#));
     }
     format!("{{{}}}", parts.join(","))
 }
@@ -295,13 +304,18 @@ mod tests {
             state: Some("x".repeat(300)),
             image: Some("https://example.org/a.png".into()),
             image_text: Some("Reich".into()),
+            badge: Some("https://example.org/ironman.png".into()),
+            badge_text: Some("Ironman".into()),
             since_ms: 1_700_000_000_000,
         };
         let v = Json::parse(&activity_json(&c)).expect("valid JSON");
         assert_eq!(v.get("details").and_then(Json::as_str), Some("Großdeutsches \"Reich\""));
         assert_eq!(v.get("state").and_then(Json::as_str).map(str::len), Some(128));
-        assert_eq!(v.get("assets").and_then(|a| a.get("large_text")).and_then(Json::as_str), Some("Reich"));
-        let bare = Card { details: None, state: None, image: None, image_text: None, since_ms: 5 };
+        let assets = v.get("assets").unwrap();
+        assert_eq!(assets.get("large_text").and_then(Json::as_str), Some("Reich"));
+        assert_eq!(assets.get("small_text").and_then(Json::as_str), Some("Ironman"));
+        assert!(assets.get("small_image").is_some());
+        let bare = Card { since_ms: 5, ..Card::default() };
         assert_eq!(activity_json(&bare), r#"{"timestamps":{"start":5}}"#);
     }
 }

@@ -1,7 +1,8 @@
 //! Reads the small header at the start of a HOI4 save.
 //!
 //! The header holds everything the presence needs (player tag, ruling
-//! ideology, date, cosmetic tag), so the rest of a 40-70 MB save is never read.
+//! ideology, date, difficulty, ironman, cosmetic tag), so the rest of a
+//! 40-70 MB save is never read.
 //! Binary (`HOI4bin`, the default) and text (`HOI4txt`) saves are handled.
 
 use std::fs::File;
@@ -20,6 +21,10 @@ pub struct SaveHeader {
     /// Cosmetic tag, set after forming a nation, e.g. `GER_greater_german_reich`.
     pub cosmetic_tag: Option<String>,
     pub date: Option<GameDate>,
+    /// The game's internal name: `very_easy` to `very_hard`.
+    pub difficulty: Option<String>,
+    /// Ironman saves name their file in the header; other saves don't have the key.
+    pub ironman: bool,
     pub version: Option<String>,
 }
 
@@ -127,6 +132,8 @@ const F_DATE: u16 = 0x284a;
 const F_VERSION: u16 = 0x00ee;
 const F_COSMETIC: u16 = 0x372f;
 const F_MODS: u16 = 0x3769;
+const F_DIFFICULTY: u16 = 0x299f;
+const F_IRONMAN: u16 = 0x2d13;
 
 // Clausewitz binary control and value tokens.
 const T_EQUALS: u16 = 0x0001;
@@ -245,6 +252,8 @@ fn store(h: &mut SaveHeader, key: u16, v: Value) {
         (F_COSMETIC, Value::Str(s)) if !s.is_empty() => h.cosmetic_tag = Some(text(s)),
         (F_VERSION, Value::Str(s)) => h.version = Some(text(s)),
         (F_DATE, Value::Int(i)) => h.date = GameDate::from_binary(i as i32),
+        (F_DIFFICULTY, Value::Str(s)) if !s.is_empty() => h.difficulty = Some(text(s)),
+        (F_IRONMAN, Value::Str(s)) => h.ironman = !s.is_empty(),
         _ => {}
     }
 }
@@ -268,7 +277,9 @@ fn parse_text(buf: &[u8]) -> Result<SaveHeader, SaveError> {
                 "ideology" => h.ideology = unq,
                 "date" => h.date = GameDate::parse_text(v),
                 "version" => h.version = Some(unq),
-                // Name not yet confirmed on a real text save; see README.
+                "difficulty" if !unq.is_empty() => h.difficulty = Some(unq),
+                "ironman" => h.ironman = !unq.is_empty(),
+                // Not yet confirmed on a real text save.
                 "cosmetic_tag" | "player_cosmetic_tag" if !unq.is_empty() => h.cosmetic_tag = Some(unq),
                 _ => {}
             }
@@ -307,6 +318,16 @@ mod tests {
         assert_eq!(h.cosmetic_tag, None);
         assert_eq!(h.date.unwrap().year, 1936);
         assert!(h.version.unwrap().contains("1.20"));
+        assert_eq!(h.difficulty.as_deref(), Some("normal"));
+        assert!(!h.ironman);
+    }
+
+    #[test]
+    fn ironman() {
+        let h = fixture("jap_ironman.bin");
+        assert_eq!(h.player, "JAP");
+        assert!(h.ironman);
+        assert_eq!(h.difficulty.as_deref(), Some("normal"));
     }
 
     #[test]
@@ -334,11 +355,14 @@ mod tests {
 
     #[test]
     fn text_save() {
-        let src = b"HOI4txt\nplayer=\"FRA\"\nideology=democratic\ndate=\"1938.3.12.5\"\nmods={ \"A\" }\n";
+        let src = b"HOI4txt\nplayer=\"FRA\"\nideology=democratic\ndate=\"1938.3.12.5\"\ndifficulty=\"very_hard\"\n\
+                    ironman=\"Ironman France 1.hoi4\"\nmods={ \"A\" }\n";
         let h = parse_header(src).unwrap();
         assert_eq!(h.player, "FRA");
         assert_eq!(h.ideology, "democratic");
         assert_eq!(h.date.unwrap().month, 3);
+        assert_eq!(h.difficulty.as_deref(), Some("very_hard"));
+        assert!(h.ironman);
     }
 
     /// Runs against every save in your own save folder: `cargo test -- --ignored`.
@@ -356,6 +380,8 @@ mod tests {
                 if name.len() > 4 && name.as_bytes()[3] == b'_' && name[4..].starts_with(|c: char| c.is_ascii_digit()) {
                     assert_eq!(&name[..3], h.player, "{name}");
                 }
+                // Ironman saves are named by the game too.
+                assert_eq!(h.ironman, name.starts_with("Ironman "), "{name}");
                 n += 1;
             }
         }

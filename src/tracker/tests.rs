@@ -215,7 +215,7 @@ impl Env for TraceEnv<'_> {
         // Case is kept so preview names still match.
         let path = save.to_string_lossy().replace('\\', "/");
         let name = path.rsplit('/').next()?.trim_end_matches(".hoi4").to_string();
-        Some(Campaign { tag: name.clone(), country: name, ideology: "x".into(), date: None, flag_url: None })
+        Some(Campaign { tag: name.clone(), country: name, ideology: "x".into(), ..Campaign::default() })
     }
 }
 

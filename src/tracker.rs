@@ -57,14 +57,20 @@ const STARTUP_LAST: &str = "/map/unitstacks.txt";
 /// Past this step only short-lived files are left to see.
 const STARTUP_FOLDERS_DONE: u8 = 71;
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, Default, PartialEq)]
 pub struct Campaign {
     pub tag: String,
     pub country: String,
     pub ideology: String,
     /// In the game's language, e.g. `January 1936`.
     pub date: Option<String>,
+    /// In the game's language, e.g. `Elite`.
+    pub difficulty: Option<String>,
+    /// The game's word for it, set only on an ironman run.
+    pub ironman: Option<String>,
     pub flag_url: Option<String>,
+    /// The ideology's icon, for the corner of the flag.
+    pub ideology_icon: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq)]

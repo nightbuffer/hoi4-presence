@@ -4,12 +4,15 @@ use crate::config::Config;
 use crate::tracker::{Activity, Campaign};
 
 /// What Discord shows. `None` everywhere means the game name alone.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, Default, PartialEq)]
 pub struct Card {
     pub details: Option<String>,
     pub state: Option<String>,
     pub image: Option<String>,
     pub image_text: Option<String>,
+    /// The small icon in the corner of `image`: ideology, or ironman.
+    pub badge: Option<String>,
+    pub badge_text: Option<String>,
     /// When the game started, in Unix milliseconds; Discord counts up from it.
     pub since_ms: i64,
 }
@@ -18,12 +21,11 @@ pub fn card(activity: &Activity, since_ms: i64, cfg: &Config) -> Card {
     let text = |details: &str, state: Option<String>| Card {
         details: Some(details.to_string()),
         state,
-        image: None,
-        image_text: None,
         since_ms,
+        ..Card::default()
     };
     match activity {
-        Activity::Unknown => Card { details: None, state: None, image: None, image_text: None, since_ms },
+        Activity::Unknown => Card { since_ms, ..Card::default() },
         Activity::Starting { percent } => text("Loading...", Some(format!("{percent}%"))),
         Activity::MainMenu => text("In the main menu", None),
         Activity::ChoosingCountry => text("Starting a new campaign", None),
@@ -47,14 +49,30 @@ pub fn card(activity: &Activity, since_ms: i64, cfg: &Config) -> Card {
 
 fn playing(c: &Campaign, cfg: &Config, since_ms: i64) -> Card {
     let country = cfg.show_country.then(|| c.country.clone());
-    let date = c.date.clone().filter(|_| cfg.show_date);
-    let ideology = cfg.show_ideology.then(|| c.ideology.clone());
-    let state = match (ideology, date) {
-        (Some(i), Some(d)) => Some(format!("{i} · {d}")),
-        (i, d) => i.or(d),
-    };
     let image = if cfg.show_flag && cfg.show_country { c.flag_url.clone() } else { None };
-    Card { image_text: image.as_ref().and(country.clone()), details: country, state, image, since_ms }
+    // The badge sits on the flag: ironman when it applies, since it's the
+    // rarer fact, otherwise the ideology. Discord shows no badge without a flag.
+    let (badge, badge_text) = match (&image, &c.ironman) {
+        (None, _) => (None, None),
+        (Some(_), Some(word)) => (Some(crate::flags::ironman_icon()), Some(word.clone())),
+        (Some(_), None) if cfg.show_ideology => (c.ideology_icon.clone(), Some(c.ideology.clone())),
+        _ => (None, None),
+    };
+    let difficulty = c.difficulty.clone().filter(|_| cfg.show_difficulty);
+    // With no badge to show it, ironman goes in the text.
+    let ironman = c.ironman.clone().filter(|_| badge.is_none() && cfg.show_difficulty);
+    let parts =
+        [cfg.show_ideology.then(|| c.ideology.clone()), c.date.clone().filter(|_| cfg.show_date), difficulty, ironman];
+    let state = parts.into_iter().flatten().collect::<Vec<_>>().join(" · ");
+    Card {
+        image_text: image.as_ref().and(country.clone()),
+        details: country,
+        state: Some(state).filter(|s| !s.is_empty()),
+        image,
+        badge: badge_text.as_ref().and(badge),
+        badge_text,
+        since_ms,
+    }
 }
 
 /// The first line of the notification area menu, and its tooltip.
@@ -87,7 +105,10 @@ mod tests {
             country: "Greater Germanic Reich".into(),
             ideology: "Fascism".into(),
             date: Some("January 1936".into()),
+            difficulty: Some("Elite".into()),
             flag_url: Some("https://example.org/GER_fascism.png".into()),
+            ideology_icon: Some("https://example.org/fascism.png".into()),
+            ..Campaign::default()
         }
     }
 
@@ -95,8 +116,33 @@ mod tests {
     fn full_card() {
         let v = playing(&campaign(), &Config::default(), 0);
         assert_eq!(v.details.as_deref(), Some("Greater Germanic Reich"));
-        assert_eq!(v.state.as_deref(), Some("Fascism · January 1936"));
+        assert_eq!(v.state.as_deref(), Some("Fascism · January 1936 · Elite"));
         assert!(v.image.is_some());
+        assert_eq!(v.badge.as_deref(), Some("https://example.org/fascism.png"));
+        assert_eq!(v.badge_text.as_deref(), Some("Fascism"));
+    }
+
+    #[test]
+    fn ironman_takes_the_badge_or_the_text() {
+        let c = Campaign { ironman: Some("Ironman".into()), ..campaign() };
+        let v = playing(&c, &Config::default(), 0);
+        assert!(v.badge.unwrap().ends_with("/icons/ironman.png"));
+        assert_eq!(v.state.as_deref(), Some("Fascism · January 1936 · Elite"));
+        // No flag for this country: no badge, so it's written out.
+        let c = Campaign { flag_url: None, ..c };
+        let v = playing(&c, &Config::default(), 0);
+        assert_eq!(v.badge, None);
+        assert_eq!(v.state.as_deref(), Some("Fascism · January 1936 · Elite · Ironman"));
+    }
+
+    #[test]
+    fn options_switch_parts_off() {
+        let cfg = Config { show_ideology: false, show_difficulty: false, ..Config::default() };
+        let v = playing(&campaign(), &cfg, 0);
+        assert_eq!(v.state.as_deref(), Some("January 1936"));
+        assert_eq!(v.badge, None);
+        let cfg = Config { show_ideology: false, show_date: false, show_difficulty: false, ..Config::default() };
+        assert_eq!(playing(&campaign(), &cfg, 0).state, None);
     }
 
     #[test]
