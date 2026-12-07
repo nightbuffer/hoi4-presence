@@ -89,7 +89,8 @@ fn main() {
             &format!(
                 "Start HOI4 Presence when you sign in to {system}?\n\n\
                  It stays in the notification area and only does something while Hearts of Iron IV \
-                 is open. You can change this later from its icon."
+                 is open. Country and date update each time the game saves, so leave autosave on. \
+                 You can change this later from its icon."
             ),
         );
         os::autostart::set(yes);
