@@ -11,7 +11,7 @@ use crate::os::{Files, Game, GamePaths};
 use crate::save::{self, SaveHeader};
 use crate::tracker::{Campaign, Env, Tracker};
 use crate::{Shared, paths, view};
-use std::cell::{Cell, OnceCell};
+use std::cell::{OnceCell, RefCell};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
@@ -24,7 +24,7 @@ const FRESH_HANDLES: usize = 600;
 /// line in `shared` changes.
 pub fn run(game: Game, shared: &Shared, changed: &dyn Fn()) {
     crate::os::lower_thread_priority();
-    let Some(mut s) = Session::start(game) else { return };
+    let Some(mut s) = Session::start(game, shared.config().show_sub_ideology) else { return };
     let since_ms = s.game.started().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as i64).unwrap_or(0);
     let mut presence = Presence::new();
     loop {
@@ -38,7 +38,7 @@ pub fn run(game: Game, shared: &Shared, changed: &dyn Fn()) {
             crate::log!("game closed");
             break;
         }
-        s.step();
+        s.step(shared.config().show_sub_ideology);
     }
     presence.clear();
 }
@@ -49,30 +49,31 @@ struct Session {
     tracker: Tracker,
     /// Loaded when a save first needs a name; overhauls ship a lot of text.
     data: OnceCell<GameData>,
-    /// Where the player's country started in the last save read.
-    country_at: Cell<u64>,
+    /// Where the player's politics were in the last save read.
+    spot: RefCell<Option<save::Spot>>,
 }
 
 impl Session {
-    fn start(game: Game) -> Option<Session> {
+    fn start(game: Game, sub_ideology: bool) -> Option<Session> {
         let mut files = Files::new();
         let first = files.poll(&game)?;
         let fresh = first.total < FRESH_HANDLES;
         crate::log!("{} handles open, {}", first.total, if fresh { "starting up" } else { "already running" });
         let data = OnceCell::new();
-        let country_at = Cell::new(0);
-        let env = RealEnv { game: &game, files: &files, data: &data, country_at: &country_at, user_dir: None };
+        let spot = RefCell::new(None);
+        let env = RealEnv { game: &game, files: &files, data: &data, spot: &spot, sub_ideology, user_dir: None };
         let tracker = Tracker::new(Instant::now(), fresh, paths::user_dir(), &first.opened, &env);
-        Some(Session { game, files, tracker, data, country_at })
+        Some(Session { game, files, tracker, data, spot })
     }
 
-    fn step(&mut self) {
+    fn step(&mut self, sub_ideology: bool) {
         let Some(diff) = self.files.poll(&self.game) else { return };
         let env = RealEnv {
             game: &self.game,
             files: &self.files,
             data: &self.data,
-            country_at: &self.country_at,
+            spot: &self.spot,
+            sub_ideology,
             user_dir: self.tracker.user_dir().map(Path::to_path_buf),
         };
         self.tracker.step(Instant::now(), &diff.opened, &diff.closed, &env);
@@ -83,7 +84,9 @@ struct RealEnv<'a> {
     game: &'a Game,
     files: &'a Files,
     data: &'a OnceCell<GameData>,
-    country_at: &'a Cell<u64>,
+    spot: &'a RefCell<Option<save::Spot>>,
+    /// Whether to read the leader's ideology from saves.
+    sub_ideology: bool,
     user_dir: Option<PathBuf>,
 }
 
@@ -159,14 +162,16 @@ impl RealEnv<'_> {
         let from_title = self.continue_title(file);
         let data = self.data();
         let country = from_title.or_else(|| data?.country_name(&h.player, cosmetic, &h.ideology));
-        let leader = save::read_leader_ideology(file, &h.player, &h.ideology, self.country_at.get()).map(|(l, at)| {
-            self.country_at.set(at);
-            l
-        });
         let ideology = match data {
-            Some(d) => d.ideology_name(&h.ideology, leader.as_deref()),
+            Some(d) => d.ideology_name(&h.ideology, None),
             None => h.ideology.clone(),
         };
+        let sub_ideology = self
+            .sub_ideology
+            .then(|| save::read_leader_ideology(file, &h.player, &h.ideology, &mut self.spot.borrow_mut()))
+            .flatten()
+            .and_then(|l| Some(data?.ideology_name(&h.ideology, Some(&l))))
+            .filter(|s| *s != ideology);
         let date = h.date.map(|d| {
             let month = data.and_then(|g| g.month_name(d.month)).unwrap_or_else(|| d.month_name().to_string());
             format!("{month} {}", d.year)
@@ -180,6 +185,7 @@ impl RealEnv<'_> {
             tag: h.player.clone(),
             country: country.unwrap_or_else(|| h.player.clone()),
             ideology,
+            sub_ideology,
             date,
             difficulty,
             ironman,

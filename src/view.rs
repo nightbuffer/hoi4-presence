@@ -48,6 +48,7 @@ pub fn card(activity: &Activity, since_ms: i64, cfg: &Config) -> Card {
 }
 
 fn playing(c: &Campaign, cfg: &Config, since_ms: i64) -> Card {
+    let ideology = c.sub_ideology.as_ref().filter(|_| cfg.show_sub_ideology).unwrap_or(&c.ideology);
     let country = cfg.show_country.then(|| c.country.clone());
     let image = if cfg.show_flag && cfg.show_country { c.flag_url.clone() } else { None };
     // The badge sits on the flag: ironman when it applies, since it's the
@@ -55,14 +56,14 @@ fn playing(c: &Campaign, cfg: &Config, since_ms: i64) -> Card {
     let (badge, badge_text) = match (&image, &c.ironman) {
         (None, _) => (None, None),
         (Some(_), Some(word)) => (Some(crate::flags::ironman_icon()), Some(word.clone())),
-        (Some(_), None) if cfg.show_ideology => (c.ideology_icon.clone(), Some(c.ideology.clone())),
+        (Some(_), None) if cfg.show_ideology => (c.ideology_icon.clone(), Some(ideology.clone())),
         _ => (None, None),
     };
     let difficulty = c.difficulty.clone().filter(|_| cfg.show_difficulty);
     // With no badge to show it, ironman goes in the text.
     let ironman = c.ironman.clone().filter(|_| badge.is_none() && cfg.show_difficulty);
     let parts =
-        [cfg.show_ideology.then(|| c.ideology.clone()), c.date.clone().filter(|_| cfg.show_date), difficulty, ironman];
+        [cfg.show_ideology.then(|| ideology.clone()), c.date.clone().filter(|_| cfg.show_date), difficulty, ironman];
     let state = parts.into_iter().flatten().collect::<Vec<_>>().join(" · ");
     Card {
         image_text: image.as_ref().and(country.clone()),
@@ -133,6 +134,16 @@ mod tests {
         let v = playing(&c, &Config::default(), 0);
         assert_eq!(v.badge, None);
         assert_eq!(v.state.as_deref(), Some("Fascism · January 1936 · Elite · Ironman"));
+    }
+
+    #[test]
+    fn leader_ideology_or_party() {
+        let c = Campaign { sub_ideology: Some("Nazism".into()), ..campaign() };
+        let v = playing(&c, &Config::default(), 0);
+        assert_eq!(v.state.as_deref(), Some("Nazism · January 1936 · Elite"));
+        assert_eq!(v.badge_text.as_deref(), Some("Nazism"));
+        let cfg = Config { show_sub_ideology: false, ..Config::default() };
+        assert_eq!(playing(&c, &cfg, 0).state.as_deref(), Some("Fascism · January 1936 · Elite"));
     }
 
     #[test]
